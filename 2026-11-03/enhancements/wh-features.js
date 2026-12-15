@@ -13,8 +13,14 @@
   if (window.__WH_ENHANCEMENTS_LOADED__) return;
   window.__WH_ENHANCEMENTS_LOADED__ = true;
 
-  // Self-heal stale empty arrays cached before empty-table fallback fix
+  // Self-heal stale localStorage caches whenever curated catalog version updates
+  var CATALOG_VER = "v23-26auto";
   try {
+    if (localStorage.getItem("wh_catalog_ver") !== CATALOG_VER) {
+      localStorage.removeItem("wh_templates_catalog");
+      localStorage.removeItem("wh_portfolio_showcase");
+      localStorage.setItem("wh_catalog_ver", CATALOG_VER);
+    }
     ["wh_portfolio_showcase", "wh_templates_catalog"].forEach(function (k) {
       var raw = localStorage.getItem(k);
       if (raw && raw.replace(/\s+/g, "") === "[]") localStorage.removeItem(k);
@@ -825,14 +831,14 @@
       var actions = document.createElement("div");
       actions.className = "wh-fav-actions";
 
-      var previewUrl = "/templates/preview/?url=" + encodeURIComponent(item.demoUrl) +
-        "&title=" + encodeURIComponent(item.name) +
-        "&category=" + encodeURIComponent(item.category || "Template");
+      var demoHref = safeHttpUrl(item.demoUrl) || "/portofolio/";
 
       var aPrev = document.createElement("a");
-      aPrev.href = previewUrl;
+      aPrev.href = demoHref;
+      aPrev.target = "_blank";
+      aPrev.rel = "noopener noreferrer";
       aPrev.className = "wh-btn-mini";
-      aPrev.innerHTML = ICONS.external + "<span>Live Preview</span>";
+      aPrev.innerHTML = ICONS.external + "<span>Live Demo</span>";
       aPrev.addEventListener("click", closeAllOverlays);
 
       var btnQr = document.createElement("button");
@@ -841,7 +847,7 @@
       btnQr.innerHTML = ICONS.qr + "<span>QR HP</span>";
       btnQr.addEventListener("click", function () {
         closeAllOverlays();
-        openQrModal(item.name, item.demoUrl, window.location.origin + previewUrl);
+        openQrModal(item.name, demoHref, demoHref);
       });
 
       var aOrder = document.createElement("a");
@@ -2688,36 +2694,289 @@
   // --------------------------------------------------------------------------
   var DEFAULT_PORTFOLIO_ITEMS = [
     {
-      id: "famora-drive",
-      name: "Famora Drive",
+      id: "001-luxury-auto",
+      name: "001 - Luxury Auto",
       category: "Otomotif",
-      badge: "Baru",
-      description: "Solusi terbaik untuk showroom & dealer mobil modern. Dilengkapi katalog unit, tombol simulasi kredit, profil konsultan, dan integrasi WhatsApp instan.",
-      features: ["Katalog Unit Mobil HD & Filter Kategori", "100% Mobile Friendly & Responsif", "Tombol Simulasi Kredit & Test Drive WA", "Optimasi SEO Google PageSpeed 95+"],
-      demoUrl: "https://demo.webhoster.co.id/famoradrive",
+      badge: "Best Seller",
+      description: "Desain eksklusif bernuansa showroom mewah untuk sales mobil premium, lengkap dengan katalog unit HD, profil konsultan, dan CTA WhatsApp instan.",
+      features: ["Katalog Unit Luxury & Galeri HD", "Profil Sales & Testimoni Pembeli", "Tombol Simulasi Kredit & Test Drive WA", "100% Mobile Friendly & SEO Ready"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/luxury",
       imageUrl: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=560&auto=format&fit=crop&q=72&fm=webp",
       cms: "Visual Builder"
     },
     {
-      id: "luxe-drive",
-      name: "Luxe Drive",
+      id: "002-velocity-motors",
+      name: "002 - Velocity Motors",
       category: "Otomotif",
       badge: "Populer",
+      description: "Tampilan sporty dan dinamis untuk dealer mobil modern & performa tinggi dengan highlight promo bulanan serta formulir booking test drive cepat.",
+      features: ["Tampilan Sporty & Dinamis Modern", "Highlight Promo DP Ringan & Cashback", "Formulir Booking Test Drive Instan", "Optimasi Kecepatan Muat PageSpeed 95+"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/velocity",
+      imageUrl: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "003-premium-auto",
+      name: "003 - Premium Auto",
+      category: "Otomotif",
+      badge: "Populer",
+      description: "Layout korporat dealer resmi kelas atas yang menonjolkan kepercayaan merek, daftar harga OTR transparan, dan konsultasi kredit langsung via WA.",
+      features: ["Daftar Harga OTR & Varian Tipe Jelas", "Desain Dealer Resmi Profesional", "Integrasi WhatsApp CS & Telepon 1 Klik", "100% Responsif di Smartphone & PC"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/premiumauto",
+      imageUrl: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "004-auto-luxe",
+      name: "004 - Auto Luxe",
+      category: "Otomotif",
+      badge: "Siap Pakai",
+      description: "Desain minimalis elegan dengan fokus visual kendaraan yang tajam, galeri serah terima unit konsumen, dan struktur konversi tinggi untuk iklan Ads.",
+      features: ["Visual Showcase Mobil Tajam & Bersih", "Galeri Serah Terima Unit Konsumen", "Struktur Siap Iklan Google & Meta Ads", "Integrasi WhatsApp & Lokasi Dealer"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/autoluxe",
+      imageUrl: "https://images.unsplash.com/photo-1542362567-b07e54358753?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "005-nusantara-auto",
+      name: "005 - Nusantara Auto",
+      category: "Otomotif",
+      badge: "Siap Pakai",
+      description: "Dirancang untuk dealer dan sales mobil resmi seluruh Indonesia dengan katalog multi-tipe, rincian cicilan bulanan, dan profil sales terpercaya.",
+      features: ["Katalog Multi-Tipe & Filter Kategori", "Rincian Simulasi DP & Angsuran", "Kartu Profil Sales Resmi & Area Layanan", "Optimasi SEO Lokal Kota & Dealer"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/nusantaraauto",
+      imageUrl: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "006-auto-elite",
+      name: "006 - Auto Elite",
+      category: "Otomotif",
+      badge: "Populer",
+      description: "Gaya modern eksekutif untuk showroom mobil baru maupun mobil bekas berkualitas dengan badge inspeksi unit dan tombol konsultasi cepat.",
+      features: ["Gaya Eksekutif Showroom Modern", "Highlight Keunggulan & Garansi Unit", "Tombol Hitung Kredit Cepat via WA", "Navigasi Ringan & Mobile First"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/autoelite",
+      imageUrl: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "007-retro-mobil",
+      name: "007 - Retro Mobil",
+      category: "Otomotif",
+      badge: "Siap Pakai",
+      description: "Desain berkarakter unik dengan sentuhan klasik-modern untuk showroom mobil hobi, koleksi spesial, hingga dealer mobil pilihan yang ingin tampil beda.",
+      features: ["Karakter Visual Unik & Mudah Diingat", "Etalase Spesifikasi Unit Lengkap", "Galeri Foto Detail Eksterior & Interior", "Terhubung Langsung ke WhatsApp Sales"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/retromobil",
+      imageUrl: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "008-family-auto",
+      name: "008 - Family Auto",
+      category: "Otomotif",
+      badge: "Populer",
+      description: "Ramah dan informatif untuk penjualan mobil keluarga MPV & SUV, menyoroti kenyamanan kabin, promo paket kredit ringan, dan testimoni keluarga.",
+      features: ["Fokus Katalog MPV & SUV Keluarga", "Info Promo Cicilan & Bonus Aksesoris", "Section Testimoni Pembeli Terverifikasi", "Tampilan Nyaman Dibaca di Layar HP"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/familyauto",
+      imageUrl: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "009-auto-showroom",
+      name: "009 - Auto Showroom",
+      category: "Otomotif",
+      badge: "Best Seller",
+      description: "Layout showroom digital lengkap dengan etalase stok mobil siap kirim, filter harga & transmisi, serta tombol tanya stok langsung ke WhatsApp.",
+      features: ["Etalase Stok Unit Siap Kirim", "Spesifikasi Ringkas Transmisi & Mesin", "Tombol Cek Stok & Harga OTR via WA", "Optimasi SEO & Google Maps Dealer"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/autoshowroom",
+      imageUrl: "https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "010-auto-prime",
+      name: "010 - Auto Prime",
+      category: "Otomotif",
+      badge: "Siap Pakai",
+      description: "Desain profesional serba guna untuk sales executive ATPM dengan fokus kecepatan loading, tabel harga OTR rapi, dan CTA WhatsApp yang jelas.",
+      features: ["Tabel Harga OTR Rapi & Mudah Update", "Loading Super Cepat di Jaringan 4G", "Formulir Minta Brosur & Pricelist", "100% Mobile Friendly & Responsif"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/autoprime",
+      imageUrl: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "011-oto-room",
+      name: "011 - Oto Room",
+      category: "Otomotif",
+      badge: "Siap Pakai",
+      description: "Tampilan ruang pamer virtual yang bersih dan rapi, memudahkan calon pembeli membandingkan tipe mobil serta menghubungi sales dalam satu klik.",
+      features: ["Ruang Pamer Virtual Bersih & Teratur", "Kartu Perbandingan Varian Tipe Mobil", "Galeri Delivery & Testimoni Klien", "Integrasi WhatsApp CS Otomatis"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/otoroom",
+      imageUrl: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "012-dealer-premium",
+      name: "012 - Dealer Premium",
+      category: "Otomotif",
+      badge: "Populer",
+      description: "Konsep website dealer resmi premium dengan banner promo besar, katalog lini produk unggulan, layanan tukar tambah, dan jadwal test drive.",
+      features: ["Banner Promo Utama Berkonversi Tinggi", "Layanan Trade-In & Tukar Tambah Mobil", "Katalog Produk Unggulan & Brosur PDF", "Keamanan SSL & Optimasi SEO Google"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/dealerpremium",
+      imageUrl: "https://images.unsplash.com/photo-1617788138017-80ad40651399?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "013-maxy-garage",
+      name: "013 - Maxy Garage",
+      category: "Otomotif",
+      badge: "Siap Pakai",
+      description: "Cocok untuk showroom mobil bekas berkualitas, garasi otomotif, maupun sales multi-brand dengan grid foto kendaraan yang menonjol.",
+      features: ["Grid Katalog Multi-Brand & Mobil Bekas", "Highlight Kondisi & Riwayat Unit", "Filter Cepat Kategori Kendaraan", "Tombol Nego & Jadwal Cek Unit via WA"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/maxygarage",
+      imageUrl: "https://images.unsplash.com/photo-1507136566006-cfc505b114fc?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "014-garasi-kita",
+      name: "014 - Garasi Kita",
+      category: "Otomotif",
+      badge: "Siap Pakai",
+      description: "Nuansa hangat dan bersahabat untuk showroom lokal serta jual beli mobil terpercaya, dilengkapi katalog stok update dan peta lokasi showroom.",
+      features: ["Desain Hangat & Terpercaya untuk Pembeli", "Katalog Stok Mobil Mudah Dikelola", "Integrasi Google Maps Lokasi Garasi", "100% Responsif di Smartphone & Tablet"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/garasikita",
+      imageUrl: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "015-ruang-mobil",
+      name: "015 - Ruang Mobil",
+      category: "Otomotif",
+      badge: "Siap Pakai",
+      description: "Struktur katalog modern dengan kartu spesifikasi jelas, tab kategori SUV/MPV/Sedan, dan tombol konsultasi pembiayaan syariah maupun konvensional.",
+      features: ["Kartu Spesifikasi Ringkas & Informatif", "Pengelompokan Tipe SUV, MPV & City Car", "CTA Simulasi Kredit & Promo Bulan Ini", "Ringan & Optimal untuk Google PageSpeed"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/ruangmobil",
+      imageUrl: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "016-room-cars",
+      name: "016 - Room Cars",
+      category: "Otomotif",
+      badge: "Siap Pakai",
+      description: "Etalase digital kontemporer untuk sales mobil dan showroom modern dengan visual besar, highlight cicilan mulai ringan, dan kontak cepat.",
+      features: ["Visual Header Modern & Eye-Catching", "Highlight Cicilan Ringan & Promo DP", "Galeri Foto Konsumen & Review Bintang 5", "Integrasi WhatsApp Floating Instan"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/roomcars",
+      imageUrl: "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "017-macfy",
+      name: "017 - Macfy",
+      category: "Otomotif",
+      badge: "Baru",
+      description: "Desain modern minimalis bergaya startup otomotif yang bersih, tipografi tegas, dan fokus pada pengalaman browsing katalog mobil di perangkat HP.",
+      features: ["Tipografi Tegas & Layout Minimalis", "Pengalaman Browsing Mobile Super Halus", "Katalog Unit Cepat dengan CTA Jelas", "Siap Integrasi Meta Pixel & Google Ads"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/macfy",
+      imageUrl: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "018-sentra-mobil",
+      name: "018 - SENTRA MOBIL",
+      category: "Otomotif",
+      badge: "Populer",
+      description: "Website pusat penjualan mobil terlengkap untuk dealer skala besar maupun bursa mobil dengan banyak kategori, promo musiman, dan tim sales.",
+      features: ["Struktur Pusat Penjualan & Bursa Mobil", "Katalog Banyak Unit Tetap Ringan", "Section Promo Bulanan & Paket Kredit", "Formulir Konsultasi Cepat ke WhatsApp"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/sentramobil",
+      imageUrl: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "019-mobil-murah",
+      name: "019 - Mobil Murah",
+      category: "Otomotif",
+      badge: "Populer",
+      description: "Didesain khusus untuk promosi mobil LCGC, promo DP minim, dan penawaran harga terbaik dengan badge diskon mencolok yang mendorong chat WA.",
+      features: ["Fokus Promo DP Minim & Harga Terbaik", "Badge Diskon & Penawaran Spesial Jelas", "Tombol Minta Hitungan Kredit 1 Klik", "Optimasi Konversi Iklan Media Sosial"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/mobilmurah",
+      imageUrl: "https://images.unsplash.com/photo-1550355291-bbee04a92027?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "020-ecomotion",
+      name: "020 - EcoMotion",
+      category: "Otomotif",
+      badge: "Baru",
+      description: "Didesain khusus untuk dealer kendaraan listrik (EV) dan hybrid dengan visual terang modern, badge spesifikasi Fast Charging, dan booking test drive.",
+      features: ["Showcase Mobil Listrik & Hybrid Modern", "Kartu Spesifikasi Jarak Tempuh & Baterai", "Formulir Booking Test Drive Instan", "Optimasi SEO & Mobile First"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/ecomotion",
+      imageUrl: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "021-luxe-drive",
+      name: "021 - Luxe Drive",
+      category: "Otomotif",
+      badge: "Best Seller",
       description: "Memadukan tampilan elegan dealer resmi ATPM dengan 3 kartu aksi instan (Promo Bulan Ini, Simulasi Kredit Mandiri, dan Uji Coba Test Drive VIP).",
       features: ["Tampilan Showroom Premium Dark & Clean", "3 Kartu Aksi Cepat Sales Otomotif", "100% Responsif di Smartphone & PC", "Integrasi WhatsApp CS Otomatis"],
-      demoUrl: "https://demo.webhoster.co.id/luxedrive",
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/021-luxedrive",
       imageUrl: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=560&auto=format&fit=crop&q=72&fm=webp",
       cms: "Visual Builder"
     },
     {
-      id: "ecomotion",
-      name: "EcoMotion",
+      id: "022-autodrive",
+      name: "022 - AutoDrive",
       category: "Otomotif",
       badge: "Baru",
-      description: "Didesain khusus untuk dealer kendaraan listrik (EV) dan hybrid dengan visual terang modern, badge spesifikasi Fast Charging, dan counter status transaksi.",
-      features: ["Showcase Mobil Listrik & Hybrid Modern", "Kartu Spesifikasi Jarak Tempuh & Baterai", "Formulir Booking Test Drive Instan", "Optimasi SEO & Mobile First"],
-      demoUrl: "https://demo.webhoster.co.id/ecomotion",
-      imageUrl: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=560&auto=format&fit=crop&q=72&fm=webp",
+      description: "Desain generasi terbaru untuk sales mobil profesional dengan tata letak modern, etalase unit terlaris, rincian promo OTR, dan CTA WA cepat.",
+      features: ["Tata Letak Generasi Baru Super Rapi", "Etalase Unit Terlaris & Harga OTR", "Section Testimoni & Serah Terima Mobil", "Loading Ringan & SEO Friendly"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/022-autodrive",
+      imageUrl: "https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "023-famora-drive",
+      name: "023 - Famora Drive",
+      category: "Otomotif",
+      badge: "Best Seller",
+      description: "Solusi terbaik untuk showroom & dealer mobil modern. Dilengkapi katalog unit lengkap, tombol simulasi kredit, profil konsultan, dan integrasi WA.",
+      features: ["Katalog Unit Mobil HD & Filter Kategori", "100% Mobile Friendly & Responsif", "Tombol Simulasi Kredit & Test Drive WA", "Optimasi SEO Google PageSpeed 95+"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/023-famoradrive",
+      imageUrl: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "024-shevara-auto",
+      name: "024 - Shevara Auto",
+      category: "Otomotif",
+      badge: "Baru",
+      description: "Desain showroom elegan kontemporer dengan komposisi kartu kendaraan presisi, sorotan promo kredit bunga ringan, dan tombol konsultasi langsung.",
+      features: ["Komposisi Kartu Kendaraan Presisi", "Sorotan Promo Kredit & Bonus Pembelian", "Profil Sales Konsultan Profesional", "100% Mobile Friendly & Cepat Dibuka"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/024-shevaraauto",
+      imageUrl: "https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "025-velora-drive",
+      name: "025 - Velora Drive",
+      category: "Otomotif",
+      badge: "Baru",
+      description: "Tampilan futuristik dan bersih untuk dealer mobil terbaru, menghadirkan showcase unit interaktif, detail fitur unggulan, dan booking test drive WA.",
+      features: ["Tampilan Futuristik & Modern Bersih", "Showcase Detail Fitur & Varian Mobil", "Booking Test Drive & Pricelist via WA", "Optimasi SEO Google & Meta Ads"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/025-veloradrive",
+      imageUrl: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=560&auto=format&fit=crop&q=72&fm=webp",
+      cms: "Visual Builder"
+    },
+    {
+      id: "026-autoviaroom",
+      name: "026 - AutoviaRoom",
+      category: "Otomotif",
+      badge: "Baru",
+      description: "Showroom otomotif digital terbaru dengan navigasi intuitif, daftar unit lengkap beserta estimasi angsuran, dan pengalaman mobile sekelas aplikasi.",
+      features: ["Showroom Digital Generasi Terbaru", "Daftar Unit & Estimasi Angsuran Jelas", "Pengalaman Mobile Rapi Sekelas Aplikasi", "Integrasi WhatsApp & Lokasi Showroom"],
+      demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/026-autoviaroom",
+      imageUrl: "https://images.unsplash.com/photo-1616422285623-13ff0162193c?w=560&auto=format&fit=crop&q=72&fm=webp",
       cms: "Visual Builder"
     },
     {
@@ -2877,36 +3136,54 @@
     deepLinkHandled: false
   };
 
-  function readLocalCatalogItems() {
-    var out = [];
-    var seen = {};
-    try {
-      var rawT = localStorage.getItem("wh_templates_catalog");
-      if (rawT) {
-        var parsedT = JSON.parse(rawT);
-        if (Array.isArray(parsedT) && parsedT.length > 0) {
-          parsedT.forEach(function (r) {
-            if (!r || r.status === "Draft") return;
-            var norm = normalizeTemplateRow(r);
-            if (norm && !seen[norm.name.toLowerCase()]) {
-              seen[norm.name.toLowerCase()] = true;
-              out.push(norm);
-            }
-          });
-        }
-      }
-    } catch (e) {}
+  function canonicalCatalogKey(name) {
+    return String(name || "").toLowerCase().replace(/^\d+\s*[-–—]\s*/, "").replace(/\s+/g, " ").trim();
+  }
 
-    if (out.length === 0) {
-      DEFAULT_PORTFOLIO_ITEMS.forEach(function (d) {
-        var norm = normalizeTemplateRow(d);
-        if (norm && !seen[norm.name.toLowerCase()]) {
-          seen[norm.name.toLowerCase()] = true;
+  function mergeWithCuratedCatalog(extraRows) {
+    var out = [];
+    var seenFull = {};
+    var seenCanon = {};
+
+    DEFAULT_PORTFOLIO_ITEMS.forEach(function (d) {
+      var norm = normalizeTemplateRow(d);
+      if (!norm) return;
+      var kFull = norm.name.toLowerCase();
+      var kCanon = canonicalCatalogKey(norm.name);
+      if (!seenFull[kFull]) {
+        seenFull[kFull] = true;
+        if (kCanon) seenCanon[kCanon] = true;
+        out.push(norm);
+      }
+    });
+
+    if (Array.isArray(extraRows)) {
+      extraRows.forEach(function (r) {
+        if (!r || r.status === "Draft") return;
+        var norm = normalizeTemplateRow(r);
+        if (!norm) return;
+        var kFull = norm.name.toLowerCase();
+        var kCanon = canonicalCatalogKey(norm.name);
+        if (!seenFull[kFull] && (!kCanon || !seenCanon[kCanon])) {
+          seenFull[kFull] = true;
+          if (kCanon) seenCanon[kCanon] = true;
           out.push(norm);
         }
       });
     }
     return out;
+  }
+
+  function readLocalCatalogItems() {
+    var extra = [];
+    try {
+      var rawT = localStorage.getItem("wh_templates_catalog");
+      if (rawT) {
+        var parsedT = JSON.parse(rawT);
+        if (Array.isArray(parsedT) && parsedT.length > 0) extra = parsedT;
+      }
+    } catch (e) {}
+    return mergeWithCuratedCatalog(extra);
   }
 
   // --------------------------------------------------------------------------
@@ -2930,7 +3207,7 @@
   function catalogSig(arr) {
     if (!Array.isArray(arr)) return "";
     return arr.map(function (x) {
-      return (x.id || "") + "|" + (x.name || "") + "|" + (x.category || "") + "|" + (x.badge || "") + "|" + (x.imageUrl || "");
+      return (x.id || "") + "|" + (x.name || "") + "|" + (x.category || "") + "|" + (x.badge || "") + "|" + (x.demoUrl || "") + "|" + (x.imageUrl || "");
     }).join(";");
   }
 
@@ -3008,39 +3285,13 @@
     ]).then(function (results) {
       var tpls = Array.isArray(results[0]) ? results[0] : [];
       var ports = Array.isArray(results[1]) ? results[1] : [];
-      var merged = [];
-      var seen = {};
-
-      if (tpls.length > 0) {
-        var mappedForStorage = tpls.map(function (e) {
-          return {
-            id: e.id,
-            name: e.name,
-            category: e.category,
-            price: e.price || "Rp 499.000",
-            badge: e.badge || "Baru",
-            status: e.status || "Aktif",
-            features: Array.isArray(e.features) ? e.features : [],
-            description: e.description || "",
-            demoUrl: e.demo_url || "",
-            imageUrl: e.image_url || ""
-          };
-        });
-        try { localStorage.setItem("wh_templates_catalog", JSON.stringify(mappedForStorage)); } catch (e) {}
-      }
-
-      tpls.concat(ports).forEach(function (r) {
-        if (!r || r.status === "Draft") return;
-        var norm = normalizeTemplateRow(r);
-        if (norm && !seen[norm.name.toLowerCase()]) {
-          seen[norm.name.toLowerCase()] = true;
-          merged.push(norm);
-        }
-      });
-
+      var merged = mergeWithCuratedCatalog(tpls.concat(ports));
       if (merged.length > 0) {
-        portState.items = merged;
-        if (onDone) onDone();
+        try { localStorage.setItem("wh_templates_catalog", JSON.stringify(merged)); } catch (e) {}
+        if (catalogSig(merged) !== catalogSig(portState.items)) {
+          portState.items = merged;
+          if (onDone) onDone();
+        }
       }
     }).catch(function () {});
   }
@@ -3082,10 +3333,8 @@
     body.innerHTML = "";
 
     // Interactive Desktop / Tablet / Mobile Device Preview ("Tampilkan Mobile Friendly")
-    var previewHref = item.demoUrl
-      ? "/templates/preview/?url=" + encodeURIComponent(item.demoUrl) + "&title=" + encodeURIComponent(item.name) + "&category=" + encodeURIComponent(item.category)
-      : "";
-    var mobilePreviewHref = previewHref ? previewHref + "&device=mobile" : "";
+    var demoHref = safeHttpUrl(item.demoUrl) || "";
+    var mobilePreviewHref = demoHref;
 
     var devBar = document.createElement("div");
     devBar.className = "wh-dev-bar";
@@ -3259,9 +3508,9 @@
     var acts = document.createElement("div");
     acts.className = "wh-spec-actions";
 
-    if (previewHref) {
+    if (demoHref) {
       var aDemo = document.createElement("a");
-      aDemo.href = previewHref;
+      aDemo.href = demoHref;
       aDemo.target = "_blank";
       aDemo.rel = "noopener noreferrer";
       aDemo.className = "wh-port-btn-sec";
@@ -3274,7 +3523,7 @@
       btnQr.innerHTML = ICONS.qr + "<span>QR HP</span>";
       btnQr.addEventListener("click", function () {
         closeAllOverlays();
-        openQrModal(item.name, item.demoUrl, window.location.origin + previewHref);
+        openQrModal(item.name, demoHref, demoHref);
       });
       acts.appendChild(btnQr);
     }
@@ -3470,11 +3719,8 @@
     row1.appendChild(btnDetail);
 
     if (item.demoUrl) {
-      var prevUrl = "/templates/preview/?url=" + encodeURIComponent(item.demoUrl) +
-        "&title=" + encodeURIComponent(item.name) +
-        "&category=" + encodeURIComponent(item.category);
       var aDemo = document.createElement("a");
-      aDemo.href = prevUrl;
+      aDemo.href = item.demoUrl;
       aDemo.target = "_blank";
       aDemo.rel = "noopener noreferrer";
       aDemo.className = "wh-port-btn-sec";
@@ -4101,8 +4347,8 @@
     var catCounts = {};
     cards.forEach(function (card) {
       var media = card.querySelector(".aspect-\\[16\\/10\\]");
-      var catBadge = media ? media.querySelector("div.absolute.top-3.left-3") : null;
-      var catName = normalizeCategoryName(catBadge ? catBadge.textContent : "Company Profile");
+      var catBadge = media ? media.querySelector(".absolute.top-3.left-3") : null;
+      var catName = normalizeCategoryName((catBadge && catBadge.textContent) || card.getAttribute("data-wh-lp-cat") || "Company Profile");
       if (card.getAttribute("data-wh-lp-cat") !== catName) {
         card.setAttribute("data-wh-lp-cat", catName);
       }
@@ -4702,7 +4948,10 @@
       }
     }
     var sig = catalogSig(items);
-    if (grid.getAttribute("data-wh-static-sig") === sig && grid.children.length === items.length) return;
+    if (grid.getAttribute("data-wh-static-sig") === sig && grid.children.length === items.length) {
+      mountLandingPortfolioWow();
+      return;
+    }
 
     var myGen = ++homePortRenderGen;
     grid.innerHTML = "";

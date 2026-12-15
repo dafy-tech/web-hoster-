@@ -277,7 +277,7 @@ def sync_ssr_static_pages(cfg: dict) -> None:
                     hl = html_lib.escape(re.sub(r"^https?://", "", du, flags=re.I) or ("demo.webhoster.co.id/" + slug_n))
                     iu = html_lib.escape(str(it.get("imageUrl") or ""))
                     ft = "".join(f'<li>{_ICO_CHECK}<span>{html_lib.escape(str(x))}</span></li>' for x in list(it.get("features") or [])[:3])
-                    pu = "/templates/preview/?url=" + urllib.parse.quote(du, safe="") + "&title=" + urllib.parse.quote(nm, safe="") + "&category=" + urllib.parse.quote(c, safe="")
+                    pu = du if du else "/portofolio/"
                     ou = "/harga/?template=" + urllib.parse.quote(nm, safe="") + "#paket-harga"
                     btr = f'<span class="wh-port-badge-tr">{bd}</span>' if bd else ""
                     img = f'<img src="{iu}" alt="{ne}" width="640" height="400" loading="lazy" decoding="async" fetchpriority="low"/>' if iu else ""
@@ -314,7 +314,66 @@ def sync_ssr_static_pages(cfg: dict) -> None:
                 f'<div id="wh-port-results"><div class="wh-port-groups">{"".join(grps)}</div></div></div></section>'
             )
             s = re.sub(r'<section class="wh-port-root" data-wh-injected="portfolio-hub"[^>]*>.*?</section>', lambda _: ssr_hub, s, count=1, flags=re.S)
+            # Also sync CollectionPage ItemList JSON-LD inside /portofolio/index.html
+            ld_m = re.search(r'(<script type="application/ld\+json" data-wh-seo="1">)(.*?)(</script>)', s, flags=re.S)
+            if ld_m:
+                try:
+                    ld_obj = json.loads(ld_m.group(2))
+                    for node in ld_obj.get("@graph", []):
+                        if node.get("@type") == "CollectionPage" and isinstance(node.get("mainEntity"), dict):
+                            node["mainEntity"]["numberOfItems"] = len(items)
+                            node["mainEntity"]["itemListElement"] = [
+                                {
+                                    "@type": "ListItem",
+                                    "position": idx + 1,
+                                    "name": str(it.get("name") or ""),
+                                    "url": str(it.get("demoUrl") or ("https://webhoster.co.id/portofolio/?item=" + urllib.parse.quote(str(it.get("name") or ""), safe=""))),
+                                    "description": str(it.get("description") or ""),
+                                }
+                                for idx, it in enumerate(items)
+                            ]
+                    new_ld = ld_m.group(1) + json.dumps(ld_obj, ensure_ascii=False, separators=(",", ":")) + ld_m.group(3)
+                    s = s[:ld_m.start()] + new_ld + s[ld_m.end():]
+                except Exception:
+                    pass
             port_p.write_text(s, encoding="utf-8")
+
+    # 3. Also sync SSR Homepage #portofolio cards
+    if home_p.exists() and items:
+        hs = home_p.read_text(encoding="utf-8")
+        sig = ";".join(
+            f"{it.get('id','')}|{it.get('name','')}|{it.get('category','')}|{it.get('badge','')}|{it.get('demoUrl','')}|{it.get('imageUrl','')}"
+            for it in items
+        )
+        hcards = []
+        for idx, it in enumerate(items):
+            nm = str(it.get("name") or "")
+            cat = str(it.get("category") or "Company Profile")
+            bd = str(it.get("badge") or "")
+            ds = str(it.get("description") or "")
+            iu = str(it.get("imageUrl") or "")
+            dest = "/portofolio/?item=" + urllib.parse.quote(nm, safe="")
+            col = " wh-lp-collapsed" if idx >= 6 else ""
+            ih = f'<img src="{html_lib.escape(iu)}" alt="{html_lib.escape(nm)}" width="640" height="400" loading="lazy" decoding="async" fetchpriority="low" class="w-full h-full object-cover object-top"/>' if iu else ""
+            bt = f'<span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#00E599] text-[#090C10]">{html_lib.escape(bd)}</span>' if bd else ""
+            hcards.append(
+                f'<a href="{html_lib.escape(dest)}" data-wh-route="portfolio-item" data-wh-lp-cat="{html_lib.escape(cat)}" class="group relative flex flex-col rounded-3xl overflow-hidden border border-[#1B2433] bg-[#0F141C] transition-all duration-300{col}">'
+                f'<div class="relative aspect-[16/10] w-full overflow-hidden bg-[#121824]">{ih}'
+                f'<span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-[11px] font-bold bg-[#090C10]/85 text-[#00E599] border border-[#00E599]/30">{html_lib.escape(cat)}</span>{bt}</div>'
+                f'<div class="p-5 flex-1 flex flex-col"><h3 class="text-lg font-extrabold text-white mb-2">{html_lib.escape(nm)}</h3>'
+                f'<p class="text-sm text-slate-400 line-clamp-2 mb-4 flex-1">{html_lib.escape(ds)}</p>'
+                '<div class="pt-3 border-t border-[#1B2433] flex items-center justify-between text-xs font-bold text-[#00E599]"><span>Lihat Detail Desain</span><span aria-hidden="true">↗</span></div></div></a>'
+            )
+        home_grid = f'<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-wh-static-sig="{html_lib.escape(sig)}">{"".join(hcards)}</div>'
+        hs_new = re.sub(
+            r'(<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-wh-static-sig="[^"]*">).*?(</div></div></section>)',
+            lambda m: home_grid + "</div></section>",
+            hs,
+            count=1,
+            flags=re.S,
+        )
+        if hs_new != hs:
+            home_p.write_text(hs_new, encoding="utf-8")
 
 
 def split_core_and_deferred_css(css_raw: str) -> tuple[str, str]:
