@@ -294,23 +294,37 @@ def sync_ssr_static_pages(cfg: dict) -> None:
                         f'<a href="{html_lib.escape(pu)}" target="_blank" rel="noopener noreferrer" class="wh-port-btn-sec">{_ICO_EYE}<span>Live Demo</span></a></div>'
                         f'<a href="{html_lib.escape(ou)}" class="wh-port-btn-cta"><span>Pesan Paket Desain Ini</span>{_ICO_ARROW}</a></div></div></article>'
                     )
+                focus_btn = (
+                    f'<button type="button" class="wh-port-group-action" data-focus-cat="{html_lib.escape(c)}">Fokus kategori ini →</button>'
+                    if len(ordered_cats) > 1 else ""
+                )
                 grps.append(
                     f'<div class="wh-port-group" data-port-group="{slug_c}"><div class="wh-port-group-head"><div class="wh-port-group-left">'
                     f'<div class="wh-port-group-ico">{_CAT_ICONS.get(ik, _ICO_LAYERS)}</div>'
                     f'<div><h2 class="wh-port-group-title">{html_lib.escape(c)}</h2><p class="wh-port-group-sub">{html_lib.escape(sub)}</p></div></div>'
                     f'<div class="wh-port-group-right"><span class="wh-port-group-pill">{len(groups[c])} Desain</span>'
-                    f'<button type="button" class="wh-port-group-action" data-focus-cat="{html_lib.escape(c)}">Fokus kategori ini →</button></div></div>'
+                    f'{focus_btn}</div></div>'
                     f'<div class="wh-port-grid">{"".join(cards)}</div></div>'
                 )
+            summary_html = (
+                f'Menampilkan <strong>{len(items)} Desain</strong> • Kategori <strong>{html_lib.escape(ordered_cats[0])}</strong>'
+                if len(ordered_cats) == 1
+                else f'Menampilkan <strong>{len(items)} Desain</strong> dalam <strong>{len(ordered_cats)} Kategori</strong>'
+            )
+            tabs_html = (
+                f'<div id="wh-port-tabs" class="wh-port-tabs" role="group" aria-label="Filter Jenis Portofolio">{"".join(tabs)}</div>'
+                if len(ordered_cats) > 1
+                else '<div id="wh-port-tabs" class="wh-port-tabs" role="group" aria-label="Filter Jenis Portofolio" style="display:none"></div>'
+            )
             ssr_hub = (
                 '<section class="wh-port-root" data-wh-injected="portfolio-hub" data-wh-ssr="1"><div class="wh-port-inner">'
                 '<div class="wh-port-toolbar"><div class="wh-port-bar-top"><div class="wh-port-search-wrap">'
                 f'{_ICO_SEARCH}<input id="wh-port-search" type="search" class="wh-port-search" aria-label="Cari nama desain, jenis usaha, atau fitur" placeholder="Cari nama desain, jenis usaha, atau fitur..." autocomplete="off"/>'
                 f'<button id="wh-port-search-clear" type="button" class="wh-port-search-clear" aria-label="Hapus pencarian" style="display:none">{_ICO_CLOSE}</button></div>'
-                f'<div class="wh-port-bar-meta"><span id="wh-port-summary" class="wh-port-summary">Menampilkan <strong>{len(items)} Desain</strong> dalam <strong>{len(ordered_cats)} Kategori</strong></span>'
+                f'<div class="wh-port-bar-meta"><span id="wh-port-summary" class="wh-port-summary">{summary_html}</span>'
                 f'<div class="wh-port-view-toggle" role="group" aria-label="Mode Tampilan"><button type="button" class="wh-port-view-btn" data-view="grouped" aria-pressed="true">{_ICO_LAYERS}<span>Dikelompokkan</span></button>'
                 f'<button type="button" class="wh-port-view-btn" data-view="grid" aria-pressed="false">{_ICO_GRID}<span>Semua Grid</span></button></div></div></div>'
-                f'<div id="wh-port-tabs" class="wh-port-tabs" role="group" aria-label="Filter Jenis Portofolio">{"".join(tabs)}</div></div>'
+                f'{tabs_html}</div>'
                 f'<div id="wh-port-results"><div class="wh-port-groups">{"".join(grps)}</div></div></div></section>'
             )
             s = re.sub(r'<section class="wh-port-root" data-wh-injected="portfolio-hub"[^>]*>.*?</section>', lambda _: ssr_hub, s, count=1, flags=re.S)

@@ -9,7 +9,14 @@
   var THEME_KEY = "wh_theme";
   var FAV_KEY = "wh_favorite_templates";
   var WA_PHONE = "6281391123841";
-  var FULL_SRC = "/enhancements/wh-features.min.js?v=23";
+  var FULL_SRC = "/enhancements/wh-features.min.js?v=24";
+  try {
+    if (localStorage.getItem("wh_catalog_ver") !== "v24-26real") {
+      localStorage.removeItem("wh_templates_catalog");
+      localStorage.removeItem("wh_portfolio_showcase");
+      localStorage.setItem("wh_catalog_ver", "v24-26real");
+    }
+  } catch (e) {}
   var loadingFull = false;
   var pendingClicks = [];
 

@@ -6082,6 +6082,10 @@ html[data-theme="light"] .wh-img-fallback {
     gap: 6px !important;
   }
 
+  .wh-port-tabs:empty {
+    display: none !important;
+  }
+
   .wh-port-tab {
     flex-shrink: 0 !important;
     white-space: nowrap !important;

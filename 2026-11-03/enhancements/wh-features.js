@@ -14,7 +14,7 @@
   window.__WH_ENHANCEMENTS_LOADED__ = true;
 
   // Self-heal stale localStorage caches whenever curated catalog version updates
-  var CATALOG_VER = "v23-26auto";
+  var CATALOG_VER = "v24-26real";
   try {
     if (localStorage.getItem("wh_catalog_ver") !== CATALOG_VER) {
       localStorage.removeItem("wh_templates_catalog");
@@ -2372,10 +2372,10 @@
           }
         } catch (e) {}
 
-        var demoMatch = txt.match(/demo\.webhoster\.co\.id\/[A-Za-z0-9_-]+/i);
+        var demoMatch = txt.match(/demo\.jasapembuatanwebsitesalesmobil\.co\.id\/[A-Za-z0-9_-]+/i);
         var demoUrl = (catalogHit && catalogHit.demoUrl)
           ? catalogHit.demoUrl
-          : (demoMatch ? "https://" + demoMatch[0] : "https://demo.webhoster.co.id/" + slugify(name));
+          : (demoMatch ? "https://" + demoMatch[0] : "");
 
         var category = (catalogHit && catalogHit.category) ? catalogHit.category : "Desain Website";
         if (category === "Desain Website") {
@@ -2978,83 +2978,6 @@
       demoUrl: "https://demo.jasapembuatanwebsitesalesmobil.co.id/026-autoviaroom",
       imageUrl: "https://images.unsplash.com/photo-1616422285623-13ff0162193c?w=560&auto=format&fit=crop&q=72&fm=webp",
       cms: "Visual Builder"
-    },
-    {
-      id: "apex-corp",
-      name: "Apex Corporate SSD",
-      category: "Company Profile",
-      badge: "Best Seller",
-      description: "Desain corporate modern berkecepatan tinggi dengan struktur profil perusahaan profesional, portofolio layanan, dan Visual Page Builder drag & drop.",
-      features: ["Listing Profil Perusahaan Modern", "Performa Hosting SSD Speed 99.9%", "100% Responsif di Smartphone & PC", "Integrasi WhatsApp CS Otomatis"],
-      demoUrl: "https://demo.webhoster.co.id/apex",
-      imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=560&auto=format&fit=crop&q=72&fm=webp",
-      cms: "Visual Builder"
-    },
-    {
-      id: "nusantara-corp",
-      name: "Nusantara Corporate Pro",
-      category: "Company Profile",
-      badge: "Siap Pakai",
-      description: "Desain elegan dan terpercaya untuk PT, CV, kontraktor, dan firma konsultan. Dilengkapi halaman legalitas, sertifikasi, serta formulir penawaran cepat.",
-      features: ["Struktur Standar Legalitas PT / CV", "Halaman Visi Misi & Profil Tim", "Formulir Request Penawaran Tender", "Optimasi Google Search Console"],
-      demoUrl: "https://demo.webhoster.co.id/nusantara",
-      imageUrl: "https://images.unsplash.com/photo-1541888946425-d0fbb186156a?w=560&auto=format&fit=crop&q=72&fm=webp",
-      cms: "Visual Builder"
-    },
-    {
-      id: "banyumili-store",
-      name: "Banyumili Store & Catalog",
-      category: "Toko Online",
-      badge: "Populer",
-      description: "Platform e-commerce katalog produk modern dengan fitur checkout instan langsung ke WhatsApp, galeri produk resolusi tinggi, dan tanpa komisi transaksi.",
-      features: ["Checkout Instan via WhatsApp", "Filter Kategori & Varian Produk", "Kompresi Gambar WebP Otomatis", "Siap Integrasi Meta Pixel & Ads"],
-      demoUrl: "https://demo.webhoster.co.id/banyumili",
-      imageUrl: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=560&auto=format&fit=crop&q=72&fm=webp",
-      cms: "Toko Online Pro"
-    },
-    {
-      id: "kopi-senja",
-      name: "Kopi Senja Cafe & Resto",
-      category: "F&B / Resto",
-      badge: "Siap Pakai",
-      description: "Desain hangat untuk kafe, roastery, dan restoran modern. Menyajikan e-menu digital interaktif, reservasi meja acara, serta integrasi peta lokasi.",
-      features: ["Katalog Menu Digital Scan QR", "Form Reservasi Meja & Gathering", "Galeri Suasana & Menu Andalan", "Integrasi Instagram & Google Maps"],
-      demoUrl: "https://demo.webhoster.co.id/kopisenja",
-      imageUrl: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=560&auto=format&fit=crop&q=72&fm=webp",
-      cms: "Visual Builder"
-    },
-    {
-      id: "medika-clinic",
-      name: "Medika Prima Healthcare",
-      category: "Kesehatan",
-      badge: "Siap Pakai",
-      description: "Website resmi klinik spesialis dan layanan kesehatan keluarga dengan tabel jadwal dokter praktik, formulir pendaftaran antrean, dan portal artikel edukasi.",
-      features: ["Tabel Jadwal Praktik Dokter", "Reservasi Antrean Konsultasi WA", "Panduan Layanan & Lokasi Maps", "Keamanan Sertifikat SSL Grade A+"],
-      demoUrl: "https://demo.webhoster.co.id/clinic",
-      imageUrl: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=560&auto=format&fit=crop&q=72&fm=webp",
-      cms: "Visual Builder"
-    },
-    {
-      id: "jelajah-nusantara",
-      name: "Jelajah Nusantara Tour & Travel",
-      category: "Travel & Tour",
-      badge: "Siap Pakai",
-      description: "Website paket wisata, open trip, dan rental kendaraan lengkap dengan rincian itinerary harian, harga per pax, dan booking cepat ke WhatsApp CS.",
-      features: ["Katalog Paket Wisata & Itinerary Harian", "Rincian Harga Transparan per Pax", "Galeri Destinasi & Testimoni Wisatawan", "100% Mobile Friendly & Ringan"],
-      demoUrl: "https://demo.webhoster.co.id/jelajah",
-      imageUrl: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=560&auto=format&fit=crop&q=72&fm=webp",
-      cms: "Visual Builder"
-    },
-    {
-      id: "konversi-pro",
-      name: "KonversiPro Landing Page",
-      category: "Landing Page",
-      badge: "Best Seller",
-      description: "Halaman penawaran produk & jasa berkonversi tinggi untuk iklan Google Ads dan Meta Ads dengan struktur copywriting persuasif dan loading super cepat.",
-      features: ["Struktur High-Converting Ads Landing Page", "Kecepatan Muat Di Bawah 1.5 Detik", "Siap Pixel Meta, Google Tag & Analytics", "CTA WhatsApp & Formulir Lead Instan"],
-      demoUrl: "https://demo.webhoster.co.id/konversipro",
-      imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=560&auto=format&fit=crop&q=72&fm=webp",
-      cms: "Visual Builder"
     }
   ];
 
@@ -3161,7 +3084,7 @@
       extraRows.forEach(function (r) {
         if (!r || r.status === "Draft") return;
         var norm = normalizeTemplateRow(r);
-        if (!norm) return;
+        if (!norm || !norm.demoUrl || /demo\.webhoster\.co\.id/i.test(norm.demoUrl)) return;
         var kFull = norm.name.toLowerCase();
         var kCanon = canonicalCatalogKey(norm.name);
         if (!seenFull[kFull] && (!kCanon || !seenCanon[kCanon])) {
@@ -3176,13 +3099,15 @@
 
   function readLocalCatalogItems() {
     var extra = [];
-    try {
-      var rawT = localStorage.getItem("wh_templates_catalog");
-      if (rawT) {
-        var parsedT = JSON.parse(rawT);
-        if (Array.isArray(parsedT) && parsedT.length > 0) extra = parsedT;
-      }
-    } catch (e) {}
+    if (SITE_CONFIG && SITE_CONFIG.dataMode !== "static") {
+      try {
+        var rawT = localStorage.getItem("wh_templates_catalog");
+        if (rawT) {
+          var parsedT = JSON.parse(rawT);
+          if (Array.isArray(parsedT) && parsedT.length > 0) extra = parsedT;
+        }
+      } catch (e) {}
+    }
     return mergeWithCuratedCatalog(extra);
   }
 
@@ -3190,7 +3115,7 @@
   // SEMI-STATIC + DYNAMIC CONFIG ENGINE (1 Central JSON + Optional Live Supabase)
   // --------------------------------------------------------------------------
   var SITE_CONFIG = {
-    dataMode: "hybrid",
+    dataMode: "static",
     loaded: false,
     promo: {
       enabled: true,
@@ -3387,7 +3312,7 @@
 
     var devUrl = document.createElement("div");
     devUrl.className = "wh-dev-urlbar";
-    devUrl.textContent = (item.demoUrl || "demo.webhoster.co.id").replace(/^https?:\/\//i, "");
+    devUrl.textContent = (item.demoUrl || "demo.jasapembuatanwebsitesalesmobil.co.id").replace(/^https?:\/\//i, "");
     devFrame.appendChild(devUrl);
 
     var hero = document.createElement("div");
@@ -3543,7 +3468,7 @@
         key: favKey,
         name: item.name,
         category: item.category,
-        demoUrl: item.demoUrl || "https://demo.webhoster.co.id/" + slugify(item.name)
+        demoUrl: item.demoUrl || ""
       });
       updateModalFavBtn();
     });
@@ -3576,7 +3501,7 @@
     urlPill.className = "wh-port-url-pill";
     urlPill.innerHTML = ICONS.lock;
     var urlSpan = document.createElement("span");
-    var hostLabel = item.demoUrl ? item.demoUrl.replace(/^https?:\/\//i, "") : ("demo.webhoster.co.id/" + slugify(item.name));
+    var hostLabel = item.demoUrl ? item.demoUrl.replace(/^https?:\/\//i, "") : "demo.jasapembuatanwebsitesalesmobil.co.id";
     urlSpan.textContent = hostLabel;
     urlPill.appendChild(urlSpan);
 
@@ -3658,7 +3583,7 @@
         key: favKey,
         name: item.name,
         category: item.category,
-        demoUrl: item.demoUrl || "https://demo.webhoster.co.id/" + slugify(item.name)
+        demoUrl: item.demoUrl || ""
       });
     });
     media.appendChild(favBtn);
@@ -3779,34 +3704,39 @@
       portState.activeCat = "all";
     }
 
-    // Render Category Tabs
+    // Render Category Tabs (only when 2+ categories exist)
     tabsHost.innerHTML = "";
-    var tabDefs = [{ key: "all", label: "Semua Jenis", count: allItems.length, icon: "layers" }];
-    orderedCats.forEach(function (catName) {
-      var ico = (CATEGORY_META[catName] && CATEGORY_META[catName].icon) || "layers";
-      tabDefs.push({ key: catName, label: catName, count: catCounts[catName], icon: ico });
-    });
-
-    tabDefs.forEach(function (td) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "wh-port-tab";
-      b.setAttribute("data-port-cat", td.key);
-      b.setAttribute("aria-pressed", String(portState.activeCat === td.key));
-      b.innerHTML = (ICONS[td.icon] || ICONS.layers);
-      var lbl = document.createElement("span");
-      lbl.textContent = td.label;
-      var cnt = document.createElement("span");
-      cnt.className = "wh-port-tab-count";
-      cnt.textContent = String(td.count);
-      b.appendChild(lbl);
-      b.appendChild(cnt);
-      b.addEventListener("click", function () {
-        portState.activeCat = td.key;
-        renderPortfolioHubContent();
+    if (orderedCats.length <= 1) {
+      tabsHost.style.display = "none";
+    } else {
+      tabsHost.style.display = "";
+      var tabDefs = [{ key: "all", label: "Semua Jenis", count: allItems.length, icon: "layers" }];
+      orderedCats.forEach(function (catName) {
+        var ico = (CATEGORY_META[catName] && CATEGORY_META[catName].icon) || "layers";
+        tabDefs.push({ key: catName, label: catName, count: catCounts[catName], icon: ico });
       });
-      tabsHost.appendChild(b);
-    });
+
+      tabDefs.forEach(function (td) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "wh-port-tab";
+        b.setAttribute("data-port-cat", td.key);
+        b.setAttribute("aria-pressed", String(portState.activeCat === td.key));
+        b.innerHTML = (ICONS[td.icon] || ICONS.layers);
+        var lbl = document.createElement("span");
+        lbl.textContent = td.label;
+        var cnt = document.createElement("span");
+        cnt.className = "wh-port-tab-count";
+        cnt.textContent = String(td.count);
+        b.appendChild(lbl);
+        b.appendChild(cnt);
+        b.addEventListener("click", function () {
+          portState.activeCat = td.key;
+          renderPortfolioHubContent();
+        });
+        tabsHost.appendChild(b);
+      });
+    }
 
     // Update View Toggle Buttons
     var vBtns = document.querySelectorAll(".wh-port-view-btn");
@@ -3833,8 +3763,9 @@
     });
 
     if (summaryHost) {
-      summaryHost.innerHTML =
-        'Menampilkan <strong>' + filtered.length + ' Desain</strong> dalam <strong>' + visibleCats.length + ' Kategori</strong>';
+      summaryHost.innerHTML = visibleCats.length === 1
+        ? ('Menampilkan <strong>' + filtered.length + ' Desain</strong> • Kategori <strong>' + visibleCats[0] + '</strong>')
+        : ('Menampilkan <strong>' + filtered.length + ' Desain</strong> dalam <strong>' + visibleCats.length + ' Kategori</strong>');
     }
 
     resultsHost.innerHTML = "";
@@ -4096,7 +4027,7 @@
                   key: hitF.name.toLowerCase(),
                   name: hitF.name,
                   category: hitF.category,
-                  demoUrl: hitF.demoUrl || "https://demo.webhoster.co.id/" + slugify(hitF.name)
+                  demoUrl: hitF.demoUrl || ""
                 });
               }
               return;
