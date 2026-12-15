@@ -1,0 +1,20 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local archives & temp files
+2026-11-03/out.zip
+*.zip
+*.log
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Vercel & editor metadata
+.vercel
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

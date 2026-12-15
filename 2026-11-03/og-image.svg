@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070D1A" />
+      <stop offset="55%" stop-color="#0D172B" />
+      <stop offset="100%" stop-color="#091122" />
+    </linearGradient>
+    <radialGradient id="cobaltGlow1" cx="18%" cy="28%" r="52%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="cobaltGlow2" cx="84%" cy="74%" r="48%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="logoBadge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E3A5F" stroke-width="1" stroke-opacity="0.32" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#grid)" />
+  <rect width="1200" height="630" fill="url(#cobaltGlow1)" />
+  <rect width="1200" height="630" fill="url(#cobaltGlow2)" />
+
+  <rect x="24" y="24" width="1152" height="582" rx="28" fill="none" stroke="#1E3A5F" stroke-width="2" />
+  <rect x="24" y="24" width="1152" height="582" rx="28" fill="none" stroke="#3B82F6" stroke-width="2" stroke-opacity="0.34" />
+
+  <g transform="translate(80, 74)">
+    <rect width="58" height="58" rx="16" fill="url(#logoBadge)" />
+    <path d="M 12 16 L 20 16 L 26 39 L 29 26 L 32 39 L 38 16 L 46 16 L 38 44 L 31 44 L 29 35 L 27 44 L 20 44 Z" fill="#FFFFFF" />
+    <text x="74" y="40" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="800" font-size="34" fill="#FFFFFF" letter-spacing="-0.6">WebHoster<tspan fill="#60A5FA">.co.id</tspan></text>
+  </g>
+
+  <g transform="translate(812, 82)">
+    <rect width="308" height="42" rx="21" fill="#2563EB" fill-opacity="0.18" stroke="#60A5FA" stroke-opacity="0.48" stroke-width="1.5" />
+    <circle cx="24" cy="21" r="5" fill="#38BDF8" />
+    <text x="164" y="26" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#93C5FD" letter-spacing="0.8">WEBSITE SIAP PAKAI &amp; SEO READY</text>
+  </g>
+
+  <g transform="translate(80, 224)">
+    <text font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="800" font-size="52" fill="#FFFFFF" letter-spacing="-1.2">Jasa Pembuatan Website,</text>
+    <text y="68" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="800" font-size="52" fill="#60A5FA" letter-spacing="-1.2">Domain &amp; Cloud Hosting SSD</text>
+    <text y="138" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="400" font-size="22" fill="#CBD5E1">Desain siap pakai untuk UMKM &amp; korporat. 100% Mobile Friendly &amp; SEO Friendly.</text>
+    <text y="172" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="400" font-size="22" fill="#94A3B8">Gratis domain resmi (.com / .my.id) + server SSD 99.9% uptime + bebas edit mandiri.</text>
+  </g>
+
+  <g transform="translate(80, 482)">
+    <rect x="0" y="0" width="328" height="68" rx="16" fill="#111C33" stroke="#2563EB" stroke-opacity="0.38" stroke-width="1.5" />
+    <text x="164" y="41" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#F8FAFC">Gratis Domain .com / .my.id</text>
+
+    <rect x="348" y="0" width="328" height="68" rx="16" fill="#111C33" stroke="#2563EB" stroke-opacity="0.38" stroke-width="1.5" />
+    <text x="512" y="41" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#F8FAFC">Hosting SSD Uptime 99.9%</text>
+
+    <rect x="696" y="0" width="344" height="68" rx="16" fill="#1D4ED8" fill-opacity="0.24" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.5" />
+    <text x="868" y="41" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#BFDBFE">100% Mobile Friendly &amp; SEO</text>
+  </g>
+</svg>

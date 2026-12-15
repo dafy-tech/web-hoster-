@@ -1,0 +1,32 @@
+User-Agent: *
+Allow: /
+Disallow: /wh-panel/
+Disallow: /wh-auth
+Disallow: /admin/
+Disallow: /og-preview/
+
+User-Agent: Googlebot
+Allow: /
+Disallow: /wh-panel/
+Disallow: /wh-auth
+Disallow: /admin/
+
+User-Agent: OAI-SearchBot
+Allow: /
+Disallow: /wh-panel/
+Disallow: /wh-auth
+Disallow: /admin/
+
+User-Agent: Claude-SearchBot
+Allow: /
+Disallow: /wh-panel/
+Disallow: /wh-auth
+Disallow: /admin/
+
+User-Agent: PerplexityBot
+Allow: /
+Disallow: /wh-panel/
+Disallow: /wh-auth
+Disallow: /admin/
+
+Sitemap: https://webhoster.co.id/sitemap.xml

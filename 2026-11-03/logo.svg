@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="48%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0.32" />
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle Base with smooth rounded corners -->
+  <rect x="16" y="16" width="480" height="480" rx="124" fill="url(#bgGrad)" />
+  <rect x="16" y="16" width="480" height="480" rx="124" fill="none" stroke="url(#borderGrad)" stroke-width="12" />
+
+  <!-- Bold Modern Geometric 'W' -->
+  <path
+    d="M 104 144
+       L 172 144
+       L 224 336
+       L 256 228
+       L 288 336
+       L 340 144
+       L 408 144
+       L 336 384
+       L 280 384
+       L 256 304
+       L 232 384
+       L 176 384
+       Z"
+    fill="#FFFFFF"
+  />
+</svg>

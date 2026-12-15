@@ -1,0 +1,211 @@
+{
+  "_panduan_edit_cepat": "Edit file ini saja untuk mengubah promo, kontak WA, harga simulasi, atau katalog portofolio tanpa mengubah banyak folder HTML. Ubah dataMode ke 'static' jika ingin 100% offline/tanpa Supabase, atau biarkan 'hybrid' agar tampil instan dari file ini lalu sinkron otomatis dengan Supabase saat online.",
+  "dataMode": "hybrid",
+  "updatedAt": "2026-12-15",
+  "brand": {
+    "name": "WebHoster.co.id",
+    "domain": "https://webhoster.co.id",
+    "whatsappPhone": "6281391123841",
+    "whatsappDisplay": "0813-9112-3841",
+    "email": "halo@webhoster.co.id",
+    "address": "Jalan Ngadinegaran Blok MJ III No. 144, Mantrijeron, Yogyakarta",
+    "hours": "Senin - Sabtu: 08.00 - 21.00 WIB"
+  },
+  "promo": {
+    "enabled": true,
+    "badge": "PROMO",
+    "heroText": "Gratis Domain (.com / .my.id) + Hosting SSD",
+    "innerText": "Gratis Domain (.com / .my.id) + Hosting SSD — Siap Online",
+    "ctaLabel": "Lihat Paket",
+    "ctaHref": "/harga/",
+    "hargaTag": "Termasuk Semua Paket"
+  },
+  "pricing": [
+    {
+      "id": "basic",
+      "name": "Basic",
+      "year1": 900000,
+      "renew": 700000,
+      "recommended": false,
+      "summary": "Cocok untuk UMKM, landing page bisnis, dan profil usaha awal."
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "year1": 1300000,
+      "renew": 900000,
+      "recommended": true,
+      "summary": "Paling populer untuk company profile, sales mobil, dan katalog produk."
+    },
+    {
+      "id": "premium",
+      "name": "Premium",
+      "year1": 1700000,
+      "renew": 1100000,
+      "recommended": false,
+      "summary": "Kapasitas SSD terbesar untuk korporat, toko online lengkap, dan trafik tinggi."
+    }
+  ],
+  "portfolioCatalog": [
+    {
+      "id": "famora-drive",
+      "name": "Famora Drive",
+      "category": "Otomotif",
+      "badge": "Baru",
+      "description": "Solusi terbaik untuk showroom & dealer mobil modern. Dilengkapi katalog unit, tombol simulasi kredit, profil konsultan, dan integrasi WhatsApp instan.",
+      "features": [
+        "Katalog Unit Mobil HD & Filter Kategori",
+        "100% Mobile Friendly & Responsif",
+        "Tombol Simulasi Kredit & Test Drive WA",
+        "Optimasi SEO Google PageSpeed 95+"
+      ],
+      "demoUrl": "https://demo.webhoster.co.id/famoradrive",
+      "imageUrl": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=560&auto=format&fit=crop&q=72&fm=webp",
+      "cms": "Visual Builder"
+    },
+    {
+      "id": "luxe-drive",
+      "name": "Luxe Drive",
+      "category": "Otomotif",
+      "badge": "Populer",
+      "description": "Memadukan tampilan elegan dealer resmi ATPM dengan 3 kartu aksi instan (Promo Bulan Ini, Simulasi Kredit Mandiri, dan Uji Coba Test Drive VIP).",
+      "features": [
+        "Tampilan Showroom Premium Dark & Clean",
+        "3 Kartu Aksi Cepat Sales Otomotif",
+        "100% Responsif di Smartphone & PC",
+        "Integrasi WhatsApp CS Otomatis"
+      ],
+      "demoUrl": "https://demo.webhoster.co.id/luxedrive",
+      "imageUrl": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=560&auto=format&fit=crop&q=72&fm=webp",
+      "cms": "Visual Builder"
+    },
+    {
+      "id": "ecomotion",
+      "name": "EcoMotion",
+      "category": "Otomotif",
+      "badge": "Baru",
+      "description": "Didesain khusus untuk dealer kendaraan listrik (EV) dan hybrid dengan visual terang modern, badge spesifikasi Fast Charging, dan counter status transaksi.",
+      "features": [
+        "Showcase Mobil Listrik & Hybrid Modern",
+        "Kartu Spesifikasi Jarak Tempuh & Baterai",
+        "Formulir Booking Test Drive Instan",
+        "Optimasi SEO & Mobile First"
+      ],
+      "demoUrl": "https://demo.webhoster.co.id/ecomotion",
+      "imageUrl": "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=560&auto=format&fit=crop&q=72&fm=webp",
+      "cms": "Visual Builder"
+    },
+    {
+      "id": "apex-corp",
+      "name": "Apex Corporate SSD",
+      "category": "Company Profile",
+      "badge": "Best Seller",
+      "description": "Desain corporate modern berkecepatan tinggi dengan struktur profil perusahaan profesional, portofolio layanan, dan Visual Page Builder drag & drop.",
+      "features": [
+        "Listing Profil Perusahaan Modern",
+        "Performa Hosting SSD Speed 99.9%",
+        "100% Responsif di Smartphone & PC",
+        "Integrasi WhatsApp CS Otomatis"
+      ],
+      "demoUrl": "https://demo.webhoster.co.id/apex",
+      "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=560&auto=format&fit=crop&q=72&fm=webp",
+      "cms": "Visual Builder"
+    },
+    {
+      "id": "nusantara-corp",
+      "name": "Nusantara Corporate Pro",
+      "category": "Company Profile",
+      "badge": "Siap Pakai",
+      "description": "Desain elegan dan terpercaya untuk PT, CV, kontraktor, dan firma konsultan. Dilengkapi halaman legalitas, sertifikasi, serta formulir penawaran cepat.",
+      "features": [
+        "Struktur Standar Legalitas PT / CV",
+        "Halaman Visi Misi & Profil Tim",
+        "Formulir Request Penawaran Tender",
+        "Optimasi Google Search Console"
+      ],
+      "demoUrl": "https://demo.webhoster.co.id/nusantara",
+      "imageUrl": "https://images.unsplash.com/photo-1541888946425-d0fbb186156a?w=560&auto=format&fit=crop&q=72&fm=webp",
+      "cms": "Visual Builder"
+    },
+    {
+      "id": "banyumili-store",
+      "name": "Banyumili Store & Catalog",
+      "category": "Toko Online",
+      "badge": "Populer",
+      "description": "Platform e-commerce katalog produk modern dengan fitur checkout instan langsung ke WhatsApp, galeri produk resolusi tinggi, dan tanpa komisi transaksi.",
+      "features": [
+        "Checkout Instan via WhatsApp",
+        "Filter Kategori & Varian Produk",
+        "Kompresi Gambar WebP Otomatis",
+        "Siap Integrasi Meta Pixel & Ads"
+      ],
+      "demoUrl": "https://demo.webhoster.co.id/banyumili",
+      "imageUrl": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=560&auto=format&fit=crop&q=72&fm=webp",
+      "cms": "Toko Online Pro"
+    },
+    {
+      "id": "kopi-senja",
+      "name": "Kopi Senja Cafe & Resto",
+      "category": "F&B / Resto",
+      "badge": "Siap Pakai",
+      "description": "Desain hangat untuk kafe, roastery, dan restoran modern. Menyajikan e-menu digital interaktif, reservasi meja acara, serta integrasi peta lokasi.",
+      "features": [
+        "Katalog Menu Digital Scan QR",
+        "Form Reservasi Meja & Gathering",
+        "Galeri Suasana & Menu Andalan",
+        "Integrasi Instagram & Google Maps"
+      ],
+      "demoUrl": "https://demo.webhoster.co.id/kopisenja",
+      "imageUrl": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=560&auto=format&fit=crop&q=72&fm=webp",
+      "cms": "Visual Builder"
+    },
+    {
+      "id": "medika-clinic",
+      "name": "Medika Prima Healthcare",
+      "category": "Kesehatan",
+      "badge": "Siap Pakai",
+      "description": "Website resmi klinik spesialis dan layanan kesehatan keluarga dengan tabel jadwal dokter praktik, formulir pendaftaran antrean, dan portal artikel edukasi.",
+      "features": [
+        "Tabel Jadwal Praktik Dokter",
+        "Reservasi Antrean Konsultasi WA",
+        "Panduan Layanan & Lokasi Maps",
+        "Keamanan Sertifikat SSL Grade A+"
+      ],
+      "demoUrl": "https://demo.webhoster.co.id/clinic",
+      "imageUrl": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=560&auto=format&fit=crop&q=72&fm=webp",
+      "cms": "Visual Builder"
+    },
+    {
+      "id": "jelajah-nusantara",
+      "name": "Jelajah Nusantara Tour & Travel",
+      "category": "Travel & Tour",
+      "badge": "Siap Pakai",
+      "description": "Website paket wisata, open trip, dan rental kendaraan lengkap dengan rincian itinerary harian, harga per pax, dan booking cepat ke WhatsApp CS.",
+      "features": [
+        "Katalog Paket Wisata & Itinerary Harian",
+        "Rincian Harga Transparan per Pax",
+        "Galeri Destinasi & Testimoni Wisatawan",
+        "100% Mobile Friendly & Ringan"
+      ],
+      "demoUrl": "https://demo.webhoster.co.id/jelajah",
+      "imageUrl": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=560&auto=format&fit=crop&q=72&fm=webp",
+      "cms": "Visual Builder"
+    },
+    {
+      "id": "konversi-pro",
+      "name": "KonversiPro Landing Page",
+      "category": "Landing Page",
+      "badge": "Best Seller",
+      "description": "Halaman penawaran produk & jasa berkonversi tinggi untuk iklan Google Ads dan Meta Ads dengan struktur copywriting persuasif dan loading super cepat.",
+      "features": [
+        "Struktur High-Converting Ads Landing Page",
+        "Kecepatan Muat Di Bawah 1.5 Detik",
+        "Siap Pixel Meta, Google Tag & Analytics",
+        "CTA WhatsApp & Formulir Lead Instan"
+      ],
+      "demoUrl": "https://demo.webhoster.co.id/konversipro",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=560&auto=format&fit=crop&q=72&fm=webp",
+      "cms": "Visual Builder"
+    }
+  ]
+}
