@@ -3517,18 +3517,9 @@
     // 2. Preview Media Stage
     var media = document.createElement("div");
     media.className = "wh-port-media";
-    media.setAttribute("role", "button");
-    media.setAttribute("tabindex", "0");
-    media.setAttribute("aria-label", "Lihat detail " + item.name);
     media.addEventListener("click", function (ev) {
       if (ev.target && ev.target.closest && ev.target.closest(".wh-fav-btn")) return;
       openPortfolioSpecModal(item);
-    });
-    media.addEventListener("keydown", function (ev) {
-      if (ev.key === "Enter" || ev.key === " ") {
-        ev.preventDefault();
-        openPortfolioSpecModal(item);
-      }
     });
 
     if (item.imageUrl) {

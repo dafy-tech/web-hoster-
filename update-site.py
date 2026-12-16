@@ -285,7 +285,7 @@ def sync_ssr_static_pages(cfg: dict) -> None:
                         f'<article class="wh-port-card" data-item-id="{iid}" data-cat="{ce}">'
                         '<div class="wh-port-chrome"><div class="wh-port-dots" aria-hidden="true"><i style="background:#EF4444;opacity:.75"></i><i style="background:#F59E0B;opacity:.75"></i><i style="background:#10B981;opacity:.75"></i></div>'
                         f'<div class="wh-port-url-pill">{_ICO_LOCK}<span>{hl}</span></div><span class="wh-port-cat-mini">{ce}</span></div>'
-                        f'<div class="wh-port-media" role="button" tabindex="0" aria-label="Lihat detail {ne}">{img}<span class="wh-port-badge-tl" aria-hidden="true">{ce}</span>{btr}'
+                        f'<div class="wh-port-media">{img}<span class="wh-port-badge-tl" aria-hidden="true">{ce}</span>{btr}'
                         f'<button type="button" class="wh-fav-btn wh-fav-bottom" data-wh-injected="fav-btn" data-fav-key="{html_lib.escape(nm.lower())}" aria-label="Simpan ke Favorit" aria-pressed="false">{_ICO_HEART}</button></div>'
                         f'<div class="wh-port-body"><div class="wh-port-meta-row"><span class="wh-port-cms">{cm}</span><span class="wh-port-tag">Siap Online</span></div>'
                         f'<h3 class="wh-port-title">{ne}</h3><p class="wh-port-desc">{ds}</p><ul class="wh-port-feats">{ft}</ul>'

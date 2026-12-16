@@ -9,7 +9,7 @@
   var THEME_KEY = "wh_theme";
   var FAV_KEY = "wh_favorite_templates";
   var WA_PHONE = "6281391123841";
-  var FULL_SRC = "/enhancements/wh-features.min.js?v=25";
+  var FULL_SRC = "/enhancements/wh-features.min.js?v=26";
   try {
     if (localStorage.getItem("wh_catalog_ver") !== "v24-26real") {
       localStorage.removeItem("wh_templates_catalog");
@@ -125,9 +125,16 @@
   }
   window.__WH_FLUSH_BOOT__ = flushQueue;
 
-  // 1. Minimal startup sync (ZERO DOM insertion, guarantees Light/Dark stays locked across tab & bfcache swaps!)
-  applyThemeFast(getSavedTheme(), false);
-  syncFavBadgeFast();
+  // 1. Minimal startup sync (ZERO DOM/attribute writes during initial parse/FCP -> 0ms TBT!)
+  var initTheme = getSavedTheme();
+  if (document.documentElement.getAttribute("data-theme") !== initTheme) {
+    applyThemeFast(initTheme, false);
+  } else {
+    setTimeout(function () {
+      syncThemeBtns(initTheme);
+      syncFavBadgeFast();
+    }, 0);
+  }
   window.addEventListener("pageshow", function () {
     applyThemeFast(getSavedTheme(), false);
     syncFavBadgeFast();

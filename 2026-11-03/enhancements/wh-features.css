@@ -6197,12 +6197,12 @@ footer {
   contain-intrinsic-size: auto 420px;
 }
 
-/* WCAG AAA footer muted copy contrast (both Dark & Light Mode) */
-footer .text-\[\#64748B\] {
+/* WCAG AAA muted copy contrast across all pages (Dark & Light Mode) */
+.text-\[\#64748B\] {
   color: #94A3B8 !important;
 }
 
-html[data-theme="light"] footer .text-\[\#64748B\] {
+html[data-theme="light"] .text-\[\#64748B\] {
   color: #475569 !important;
 }
 
