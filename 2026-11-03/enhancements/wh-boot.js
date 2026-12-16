@@ -9,7 +9,7 @@
   var THEME_KEY = "wh_theme";
   var FAV_KEY = "wh_favorite_templates";
   var WA_PHONE = "6281391123841";
-  var FULL_SRC = "/enhancements/wh-features.min.js?v=24";
+  var FULL_SRC = "/enhancements/wh-features.min.js?v=25";
   try {
     if (localStorage.getItem("wh_catalog_ver") !== "v24-26real") {
       localStorage.removeItem("wh_templates_catalog");
@@ -32,20 +32,29 @@
     return (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
   }
 
+  function enableDeferredCss() {
+    var defCss = document.querySelector('link[data-wh-deferred-css="1"]');
+    if (defCss && defCss.media !== "all") defCss.media = "all";
+  }
+
   function syncThemeBtns(theme) {
     var isL = theme === "light";
+    var pressed = String(isL);
+    var label = isL ? "Ganti ke Mode Gelap" : "Ganti ke Mode Terang";
     var btns = document.querySelectorAll(".wh-theme-btn");
     for (var i = 0; i < btns.length; i++) {
-      btns[i].setAttribute("aria-pressed", String(isL));
-      btns[i].setAttribute("aria-label", isL ? "Ganti ke Mode Gelap" : "Ganti ke Mode Terang");
+      if (btns[i].getAttribute("aria-pressed") !== pressed) btns[i].setAttribute("aria-pressed", pressed);
+      if (btns[i].getAttribute("aria-label") !== label) btns[i].setAttribute("aria-label", label);
     }
   }
 
   function applyThemeFast(next, persist) {
     var h = document.documentElement;
+    var bgHex = next === "light" ? "#F8FAFC" : "#0B1120";
+    var bgRgb = next === "light" ? "rgb(248, 250, 252)" : "rgb(11, 17, 32)";
     if (h.getAttribute("data-theme") !== next) h.setAttribute("data-theme", next);
-    h.style.colorScheme = next;
-    h.style.backgroundColor = next === "light" ? "#F8FAFC" : "#0B1120";
+    if (h.style.colorScheme !== next) h.style.colorScheme = next;
+    if (h.style.backgroundColor !== bgHex && h.style.backgroundColor !== bgRgb) h.style.backgroundColor = bgHex;
     if (persist) {
       try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
     }
@@ -68,6 +77,7 @@
   }
 
   function toggleThemeFast(ev) {
+    enableDeferredCss();
     var cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
     var next = cur === "light" ? "dark" : "light";
     if (document.startViewTransition && !prefersReduced()) {
@@ -100,8 +110,7 @@
     }
     if (loadingFull) return;
     loadingFull = true;
-    var defCss = document.querySelector('link[data-wh-deferred-css="1"]');
-    if (defCss && defCss.media !== "all") defCss.media = "all";
+    enableDeferredCss();
     var s = document.createElement("script");
     s.src = FULL_SRC;
     s.async = true;
@@ -237,6 +246,10 @@
   window.addEventListener("scroll", onScrollWake, { passive: true });
   document.addEventListener("focusin", onFirstActivity, { once: true });
   document.addEventListener("keydown", onKeyWake);
+  document.addEventListener("pointerdown", enableDeferredCss, { once: true, passive: true });
+  if ((window.innerWidth || 0) >= 768) {
+    document.addEventListener("pointermove", enableDeferredCss, { once: true, passive: true });
+  }
 
   // 4. Deep-linked query URLs (?template=, ?domain=, ?item=, ?kategori=) or /harga/ desktop load full suite smoothly after first paint
   var hasQuery = !!(window.location.search && /(template|domain|item|kategori)=/i.test(window.location.search));

@@ -3558,12 +3558,14 @@
 
     var badgeTl = document.createElement("span");
     badgeTl.className = "wh-port-badge-tl";
+    badgeTl.setAttribute("aria-hidden", "true");
     badgeTl.textContent = item.category;
     media.appendChild(badgeTl);
 
     if (item.badge) {
       var badgeTr = document.createElement("span");
       badgeTr.className = "wh-port-badge-tr";
+      badgeTr.setAttribute("aria-hidden", "true");
       badgeTr.textContent = item.badge;
       media.appendChild(badgeTr);
     }
@@ -4885,17 +4887,18 @@
     }
 
     var myGen = ++homePortRenderGen;
-    grid.innerHTML = "";
+    var reuseFirst6 = (grid.getAttribute("data-wh-static-sig") === "ssr6" && grid.children.length === 6);
+    if (!reuseFirst6) grid.innerHTML = "";
     grid.setAttribute("data-wh-static-sig", sig);
-    var cIdx = 0;
+    var cIdx = reuseFirst6 ? 6 : 0;
     function appendBatch() {
       if (myGen !== homePortRenderGen) return;
       var frag = document.createDocumentFragment();
-      for (var n = 0; n < 2 && cIdx < items.length; n++, cIdx++) {
+      for (var n = 0; n < 4 && cIdx < items.length; n++, cIdx++) {
         var it = items[cIdx];
         var a = document.createElement("a");
         a.href = "/portofolio/?item=" + encodeURIComponent(it.name);
-        a.className = "group relative flex flex-col rounded-3xl overflow-hidden border border-[#1B2433] bg-[#0F141C] transition-all duration-300";
+        a.className = "group relative flex flex-col rounded-3xl overflow-hidden border border-[#1B2433] bg-[#0F141C] transition-all duration-300" + (cIdx >= 6 ? " wh-lp-collapsed" : "");
 
         var media = document.createElement("div");
         media.className = "relative aspect-[16/10] w-full overflow-hidden bg-[#121824]";

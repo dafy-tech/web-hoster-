@@ -279,13 +279,13 @@ def sync_ssr_static_pages(cfg: dict) -> None:
                     ft = "".join(f'<li>{_ICO_CHECK}<span>{html_lib.escape(str(x))}</span></li>' for x in list(it.get("features") or [])[:3])
                     pu = du if du else "/portofolio/"
                     ou = "/harga/?template=" + urllib.parse.quote(nm, safe="") + "#paket-harga"
-                    btr = f'<span class="wh-port-badge-tr">{bd}</span>' if bd else ""
+                    btr = f'<span class="wh-port-badge-tr" aria-hidden="true">{bd}</span>' if bd else ""
                     img = f'<img src="{iu}" alt="{ne}" width="640" height="400" loading="lazy" decoding="async" fetchpriority="low"/>' if iu else ""
                     cards.append(
                         f'<article class="wh-port-card" data-item-id="{iid}" data-cat="{ce}">'
                         '<div class="wh-port-chrome"><div class="wh-port-dots" aria-hidden="true"><i style="background:#EF4444;opacity:.75"></i><i style="background:#F59E0B;opacity:.75"></i><i style="background:#10B981;opacity:.75"></i></div>'
                         f'<div class="wh-port-url-pill">{_ICO_LOCK}<span>{hl}</span></div><span class="wh-port-cat-mini">{ce}</span></div>'
-                        f'<div class="wh-port-media" role="button" tabindex="0" aria-label="Lihat detail {ne}">{img}<span class="wh-port-badge-tl">{ce}</span>{btr}'
+                        f'<div class="wh-port-media" role="button" tabindex="0" aria-label="Lihat detail {ne}">{img}<span class="wh-port-badge-tl" aria-hidden="true">{ce}</span>{btr}'
                         f'<button type="button" class="wh-fav-btn wh-fav-bottom" data-wh-injected="fav-btn" data-fav-key="{html_lib.escape(nm.lower())}" aria-label="Simpan ke Favorit" aria-pressed="false">{_ICO_HEART}</button></div>'
                         f'<div class="wh-port-body"><div class="wh-port-meta-row"><span class="wh-port-cms">{cm}</span><span class="wh-port-tag">Siap Online</span></div>'
                         f'<h3 class="wh-port-title">{ne}</h3><p class="wh-port-desc">{ds}</p><ul class="wh-port-feats">{ft}</ul>'
@@ -352,33 +352,28 @@ def sync_ssr_static_pages(cfg: dict) -> None:
                     pass
             port_p.write_text(s, encoding="utf-8")
 
-    # 3. Also sync SSR Homepage #portofolio cards
+    # 3. Also sync SSR Homepage #portofolio cards (top 6 visible in initial HTML for lean DOM/LCP; full 26 hydrated on scroll/click)
     if home_p.exists() and items:
         hs = home_p.read_text(encoding="utf-8")
-        sig = ";".join(
-            f"{it.get('id','')}|{it.get('name','')}|{it.get('category','')}|{it.get('badge','')}|{it.get('demoUrl','')}|{it.get('imageUrl','')}"
-            for it in items
-        )
         hcards = []
-        for idx, it in enumerate(items):
+        for idx, it in enumerate(items[:6]):
             nm = str(it.get("name") or "")
             cat = str(it.get("category") or "Company Profile")
             bd = str(it.get("badge") or "")
             ds = str(it.get("description") or "")
             iu = str(it.get("imageUrl") or "")
             dest = "/portofolio/?item=" + urllib.parse.quote(nm, safe="")
-            col = " wh-lp-collapsed" if idx >= 6 else ""
             ih = f'<img src="{html_lib.escape(iu)}" alt="{html_lib.escape(nm)}" width="640" height="400" loading="lazy" decoding="async" fetchpriority="low" class="w-full h-full object-cover object-top"/>' if iu else ""
             bt = f'<span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#00E599] text-[#090C10]">{html_lib.escape(bd)}</span>' if bd else ""
             hcards.append(
-                f'<a href="{html_lib.escape(dest)}" data-wh-route="portfolio-item" data-wh-lp-cat="{html_lib.escape(cat)}" class="group relative flex flex-col rounded-3xl overflow-hidden border border-[#1B2433] bg-[#0F141C] transition-all duration-300{col}">'
+                f'<a href="{html_lib.escape(dest)}" data-wh-route="portfolio-item" data-wh-lp-cat="{html_lib.escape(cat)}" class="group relative flex flex-col rounded-3xl overflow-hidden border border-[#1B2433] bg-[#0F141C] transition-all duration-300">'
                 f'<div class="relative aspect-[16/10] w-full overflow-hidden bg-[#121824]">{ih}'
                 f'<span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-[11px] font-bold bg-[#090C10]/85 text-[#00E599] border border-[#00E599]/30">{html_lib.escape(cat)}</span>{bt}</div>'
                 f'<div class="p-5 flex-1 flex flex-col"><h3 class="text-lg font-extrabold text-white mb-2">{html_lib.escape(nm)}</h3>'
                 f'<p class="text-sm text-slate-400 line-clamp-2 mb-4 flex-1">{html_lib.escape(ds)}</p>'
                 '<div class="pt-3 border-t border-[#1B2433] flex items-center justify-between text-xs font-bold text-[#00E599]"><span>Lihat Detail Desain</span><span aria-hidden="true">↗</span></div></div></a>'
             )
-        home_grid = f'<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-wh-static-sig="{html_lib.escape(sig)}">{"".join(hcards)}</div>'
+        home_grid = f'<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-wh-static-sig="ssr6">{"".join(hcards)}</div>'
         hs_new = re.sub(
             r'(<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-wh-static-sig="[^"]*">).*?(</div></div></section>)',
             lambda m: home_grid + "</div></section>",

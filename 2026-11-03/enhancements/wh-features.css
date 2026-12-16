@@ -2656,9 +2656,13 @@ html:not([data-theme="light"]) .wh-port-card:hover {
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--wh-accent);
+  color: #93C5FD;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+html[data-theme="light"] .wh-port-cat-mini {
+  color: #1D4ED8;
 }
 
 /* Media Stage */
@@ -6186,10 +6190,20 @@ html[data-theme="light"] .wh-img-fallback {
 section#layanan,
 section#portofolio,
 section#cara-order,
+section#cara-order + section,
 .wh-port-group,
 footer {
   content-visibility: auto;
   contain-intrinsic-size: auto 420px;
+}
+
+/* WCAG AAA footer muted copy contrast (both Dark & Light Mode) */
+footer .text-\[\#64748B\] {
+  color: #94A3B8 !important;
+}
+
+html[data-theme="light"] footer .text-\[\#64748B\] {
+  color: #475569 !important;
 }
 
 .wh-port-card {
