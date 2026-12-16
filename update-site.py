@@ -249,6 +249,8 @@ def sync_ssr_static_pages(cfg: dict) -> None:
             for it in items:
                 groups.setdefault(str(it.get("category") or "Company Profile").strip(), []).append(it)
             ordered_cats = sorted(groups.keys(), key=lambda c: (-len(groups[c]), c))
+            wa_phone = re.sub(r"\D", "", str(cfg.get("brand", {}).get("whatsappPhone") or "6281391123841")) or "6281391123841"
+            upcoming = [u for u in cfg.get("upcomingCategories", []) if str(u.get("name") or "").strip() and str(u.get("name")).strip() not in groups]
             tabs = [
                 f'<button type="button" class="wh-port-tab" data-port-cat="all" aria-pressed="true">'
                 f'{_ICO_LAYERS}<span>Semua Jenis</span><span class="wh-port-tab-count">{len(items)}</span></button>'
@@ -259,6 +261,15 @@ def sync_ssr_static_pages(cfg: dict) -> None:
                     f'<button type="button" class="wh-port-tab" data-port-cat="{html_lib.escape(c)}" aria-pressed="false">'
                     f'{_CAT_ICONS.get(ik, _ICO_LAYERS)}<span>{html_lib.escape(c)}</span>'
                     f'<span class="wh-port-tab-count">{len(groups[c])}</span></button>'
+                )
+            for u in upcoming:
+                unm = str(u.get("name") or "").strip()
+                uik = str(u.get("icon") or _CAT_META.get(unm, ("layers", ""))[0])
+                ust = str(u.get("status") or "On Progress")
+                tabs.append(
+                    f'<button type="button" class="wh-port-tab wh-port-tab-soon" data-port-cat="{html_lib.escape(unm)}" aria-pressed="false">'
+                    f'{_CAT_ICONS.get(uik, _ICO_LAYERS)}<span>{html_lib.escape(unm)}</span>'
+                    f'<span class="wh-port-tab-status">{html_lib.escape(ust)}</span></button>'
                 )
             grps = []
             for c in ordered_cats:
@@ -274,7 +285,7 @@ def sync_ssr_static_pages(cfg: dict) -> None:
                     ds = html_lib.escape(str(it.get("description") or ""))
                     cm = html_lib.escape(str(it.get("cms") or "Visual Builder"))
                     du = str(it.get("demoUrl") or "")
-                    hl = html_lib.escape(re.sub(r"^https?://", "", du, flags=re.I) or ("demo.webhoster.co.id/" + slug_n))
+                    hl = html_lib.escape(re.sub(r"^https?://", "", du, flags=re.I) or ("demo.jasapembuatanwebsitesalesmobil.co.id/" + slug_n))
                     iu = html_lib.escape(str(it.get("imageUrl") or ""))
                     ft = "".join(f'<li>{_ICO_CHECK}<span>{html_lib.escape(str(x))}</span></li>' for x in list(it.get("features") or [])[:3])
                     pu = du if du else "/portofolio/"
@@ -306,14 +317,44 @@ def sync_ssr_static_pages(cfg: dict) -> None:
                     f'{focus_btn}</div></div>'
                     f'<div class="wh-port-grid">{"".join(cards)}</div></div>'
                 )
-            summary_html = (
-                f'Menampilkan <strong>{len(items)} Desain</strong> • Kategori <strong>{html_lib.escape(ordered_cats[0])}</strong>'
-                if len(ordered_cats) == 1
-                else f'Menampilkan <strong>{len(items)} Desain</strong> dalam <strong>{len(ordered_cats)} Kategori</strong>'
-            )
+            if upcoming:
+                up_cards = []
+                for u in upcoming:
+                    unm = str(u.get("name") or "").strip()
+                    uik = str(u.get("icon") or _CAT_META.get(unm, ("layers", ""))[0])
+                    ust = str(u.get("status") or "On Progress")
+                    uds = str(u.get("description") or "")
+                    uwa = "https://wa.me/" + wa_phone + "?text=" + urllib.parse.quote(
+                        f"Halo WebHoster.co.id, saya tertarik dengan pembuatan website kategori {unm} (yang sedang On Progress). Mohon informasi pembuatan custom atau jadwal rilis desainnya.",
+                        safe="",
+                    )
+                    up_cards.append(
+                        f'<article class="wh-upcoming-card" data-upcoming-cat="{html_lib.escape(unm)}">'
+                        f'<div class="wh-upcoming-top"><div class="wh-upcoming-ico">{_CAT_ICONS.get(uik, _ICO_LAYERS)}</div>'
+                        f'<span class="wh-upcoming-badge"><i class="wh-upcoming-dot" aria-hidden="true"></i><span>{html_lib.escape(ust)}</span></span></div>'
+                        f'<div><h3 class="wh-upcoming-title">{html_lib.escape(unm)}</h3><p class="wh-upcoming-desc">{html_lib.escape(uds)}</p></div>'
+                        f'<div class="wh-upcoming-foot"><span class="wh-upcoming-note">Dalam pengembangan</span>'
+                        f'<a href="{html_lib.escape(uwa)}" target="_blank" rel="noopener noreferrer" class="wh-upcoming-cta"><span>Konsultasi Custom</span>{_ICO_ARROW}</a></div>'
+                        '</article>'
+                    )
+                grps.append(
+                    '<div class="wh-port-group wh-upcoming-group" data-port-group="upcoming-on-progress">'
+                    '<div class="wh-port-group-head"><div class="wh-port-group-left">'
+                    f'<div class="wh-port-group-ico">{_ICO_LAYERS}</div>'
+                    '<div><h2 class="wh-port-group-title">Kategori Lainnya</h2>'
+                    '<p class="wh-port-group-sub">Katalog desain siap pakai untuk bidang usaha berikut sedang dalam tahap pengembangan. Tetap melayani pembuatan custom sesuai kebutuhan Anda.</p></div></div>'
+                    f'<div class="wh-port-group-right"><span class="wh-upcoming-pill-head"><i class="wh-upcoming-dot" aria-hidden="true"></i>{len(upcoming)} Kategori On Progress</span></div></div>'
+                    f'<div class="wh-upcoming-grid">{"".join(up_cards)}</div></div>'
+                )
+            if upcoming:
+                summary_html = f'Menampilkan <strong>{len(items)} Desain Siap Pakai</strong> • <strong>{len(upcoming)} Kategori On Progress</strong>'
+            elif len(ordered_cats) == 1:
+                summary_html = f'Menampilkan <strong>{len(items)} Desain</strong> • Kategori <strong>{html_lib.escape(ordered_cats[0])}</strong>'
+            else:
+                summary_html = f'Menampilkan <strong>{len(items)} Desain</strong> dalam <strong>{len(ordered_cats)} Kategori</strong>'
             tabs_html = (
                 f'<div id="wh-port-tabs" class="wh-port-tabs" role="group" aria-label="Filter Jenis Portofolio">{"".join(tabs)}</div>'
-                if len(ordered_cats) > 1
+                if (len(ordered_cats) + len(upcoming)) > 1
                 else '<div id="wh-port-tabs" class="wh-port-tabs" role="group" aria-label="Filter Jenis Portofolio" style="display:none"></div>'
             )
             ssr_hub = (

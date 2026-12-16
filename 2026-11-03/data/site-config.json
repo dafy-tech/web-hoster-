@@ -1,7 +1,45 @@
 {
   "_panduan_edit_cepat": "Edit file ini saja untuk mengubah promo, kontak WA, harga simulasi, atau katalog portofolio tanpa mengubah banyak folder HTML. Ubah dataMode ke 'static' jika ingin 100% offline/tanpa Supabase, atau biarkan 'hybrid' agar tampil instan dari file ini lalu sinkron otomatis dengan Supabase saat online.",
   "dataMode": "static",
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
+  "upcomingCategories": [
+    {
+      "name": "Company Profile",
+      "icon": "building",
+      "status": "On Progress",
+      "description": "Desain website korporat profesional untuk PT, CV, kontraktor, dan jasa konsultan."
+    },
+    {
+      "name": "Toko Online",
+      "icon": "bag",
+      "status": "On Progress",
+      "description": "Katalog produk e-commerce modern dengan sistem checkout cepat via WhatsApp."
+    },
+    {
+      "name": "F&B / Resto",
+      "icon": "utensils",
+      "status": "On Progress",
+      "description": "Menu digital QR, profil kafe, roastery, dan reservasi restoran modern."
+    },
+    {
+      "name": "Kesehatan",
+      "icon": "heartPulse",
+      "status": "On Progress",
+      "description": "Website klinik, rumah sakit, jadwal dokter, dan layanan kesehatan keluarga."
+    },
+    {
+      "name": "Travel & Tour",
+      "icon": "compass",
+      "status": "On Progress",
+      "description": "Paket wisata, open trip, rental kendaraan, dan booking perjalanan instan."
+    },
+    {
+      "name": "Landing Page",
+      "icon": "layers",
+      "status": "On Progress",
+      "description": "Halaman penawaran berkonversi tinggi siap pakai untuk iklan Google & Meta Ads."
+    }
+  ],
   "brand": {
     "name": "WebHoster.co.id",
     "domain": "https://webhoster.co.id",

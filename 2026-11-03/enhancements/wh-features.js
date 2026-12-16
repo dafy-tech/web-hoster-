@@ -2991,6 +2991,150 @@
     "Landing Page": { icon: "layers", sub: "Halaman penawaran berkonversi tinggi siap pakai untuk iklan Google & Meta Ads." }
   };
 
+  var UPCOMING_CATEGORIES = [
+    { name: "Company Profile", icon: "building", status: "On Progress", description: "Desain website korporat profesional untuk PT, CV, kontraktor, dan jasa konsultan." },
+    { name: "Toko Online", icon: "bag", status: "On Progress", description: "Katalog produk e-commerce modern dengan sistem checkout cepat via WhatsApp." },
+    { name: "F&B / Resto", icon: "utensils", status: "On Progress", description: "Menu digital QR, profil kafe, roastery, dan reservasi restoran modern." },
+    { name: "Kesehatan", icon: "heartPulse", status: "On Progress", description: "Website klinik, rumah sakit, jadwal dokter, dan layanan kesehatan keluarga." },
+    { name: "Travel & Tour", icon: "compass", status: "On Progress", description: "Paket wisata, open trip, rental kendaraan, dan booking perjalanan instan." },
+    { name: "Landing Page", icon: "layers", status: "On Progress", description: "Halaman penawaran berkonversi tinggi siap pakai untuk iklan Google & Meta Ads." }
+  ];
+
+  function getPendingUpcomingCategories(liveCounts) {
+    return UPCOMING_CATEGORIES.filter(function (u) {
+      return u && u.name && !(liveCounts && liveCounts[u.name]);
+    });
+  }
+
+  function buildUpcomingWaUrl(catName) {
+    return "https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(
+      "Halo WebHoster.co.id, saya tertarik dengan pembuatan website kategori " + catName + " (yang sedang On Progress). Mohon informasi pembuatan custom atau jadwal rilis desainnya."
+    );
+  }
+
+  function buildUpcomingGroupEl(list) {
+    var grp = document.createElement("div");
+    grp.className = "wh-port-group wh-upcoming-group";
+    grp.setAttribute("data-port-group", "upcoming-on-progress");
+
+    var head = document.createElement("div");
+    head.className = "wh-port-group-head";
+    head.innerHTML =
+      '<div class="wh-port-group-left">' +
+        '<div class="wh-port-group-ico">' + ICONS.layers + '</div>' +
+        '<div><h2 class="wh-port-group-title">Kategori Lainnya</h2>' +
+        '<p class="wh-port-group-sub">Katalog desain siap pakai untuk bidang usaha berikut sedang dalam tahap pengembangan. Tetap melayani pembuatan custom sesuai kebutuhan Anda.</p></div>' +
+      '</div>' +
+      '<div class="wh-port-group-right">' +
+        '<span class="wh-upcoming-pill-head"><i class="wh-upcoming-dot" aria-hidden="true"></i>' + list.length + ' Kategori On Progress</span>' +
+      '</div>';
+    grp.appendChild(head);
+
+    var grid = document.createElement("div");
+    grid.className = "wh-upcoming-grid";
+    list.forEach(function (u) {
+      var card = document.createElement("article");
+      card.className = "wh-upcoming-card";
+      card.setAttribute("data-upcoming-cat", u.name);
+
+      var top = document.createElement("div");
+      top.className = "wh-upcoming-top";
+      var ico = document.createElement("div");
+      ico.className = "wh-upcoming-ico";
+      ico.innerHTML = ICONS[u.icon] || ICONS.layers;
+      var badge = document.createElement("span");
+      badge.className = "wh-upcoming-badge";
+      badge.innerHTML = '<i class="wh-upcoming-dot" aria-hidden="true"></i><span>' + (u.status || "On Progress") + '</span>';
+      top.appendChild(ico);
+      top.appendChild(badge);
+
+      var body = document.createElement("div");
+      var h3 = document.createElement("h3");
+      h3.className = "wh-upcoming-title";
+      h3.textContent = u.name;
+      var desc = document.createElement("p");
+      desc.className = "wh-upcoming-desc";
+      desc.textContent = u.description || "";
+      body.appendChild(h3);
+      body.appendChild(desc);
+
+      var foot = document.createElement("div");
+      foot.className = "wh-upcoming-foot";
+      var note = document.createElement("span");
+      note.className = "wh-upcoming-note";
+      note.textContent = "Dalam pengembangan";
+      var cta = document.createElement("a");
+      cta.href = buildUpcomingWaUrl(u.name);
+      cta.target = "_blank";
+      cta.rel = "noopener noreferrer";
+      cta.className = "wh-upcoming-cta";
+      cta.innerHTML = "<span>Konsultasi Custom</span>" + ICONS.arrowRight;
+      foot.appendChild(note);
+      foot.appendChild(cta);
+
+      card.appendChild(top);
+      card.appendChild(body);
+      card.appendChild(foot);
+      grid.appendChild(card);
+    });
+    grp.appendChild(grid);
+    return grp;
+  }
+
+  function buildUpcomingSpotlightEl(catObj, totalLive) {
+    var box = document.createElement("div");
+    box.className = "wh-upcoming-spotlight";
+    box.setAttribute("data-upcoming-spotlight", catObj.name);
+
+    var ico = document.createElement("div");
+    ico.className = "wh-upcoming-spot-ico";
+    ico.innerHTML = ICONS[catObj.icon] || ICONS.layers;
+
+    var badge = document.createElement("span");
+    badge.className = "wh-upcoming-badge";
+    badge.innerHTML = '<i class="wh-upcoming-dot" aria-hidden="true"></i><span>' + (catObj.status || "On Progress") + '</span>';
+
+    var h2 = document.createElement("h2");
+    h2.textContent = "Kategori " + catObj.name + " Sedang On Progress";
+
+    var p = document.createElement("p");
+    p.textContent = (catObj.description ? catObj.description + " " : "") +
+      "Saat ini katalog desain siap pakai untuk kategori ini sedang kami siapkan. Anda tetap bisa konsultasi pembuatan website custom sesuai kebutuhan bisnis sekarang juga.";
+
+    var acts = document.createElement("div");
+    acts.className = "wh-upcoming-spot-actions";
+
+    var wa = document.createElement("a");
+    wa.href = buildUpcomingWaUrl(catObj.name);
+    wa.target = "_blank";
+    wa.rel = "noopener noreferrer";
+    wa.className = "wh-port-btn-cta";
+    wa.innerHTML = ICONS.wa + "<span>Konsultasi &amp; Request via WA</span>";
+
+    var back = document.createElement("button");
+    back.type = "button";
+    back.className = "wh-port-btn-sec";
+    back.innerHTML = ICONS.layers + "<span>Lihat " + totalLive + " Desain Siap Pakai</span>";
+    back.addEventListener("click", function () {
+      portState.activeCat = "all";
+      portState.search = "";
+      var inp = document.getElementById("wh-port-search");
+      if (inp) inp.value = "";
+      renderPortfolioHubContent();
+    });
+
+    acts.appendChild(wa);
+    acts.appendChild(back);
+
+    box.appendChild(ico);
+    box.appendChild(document.createElement("br"));
+    box.appendChild(badge);
+    box.appendChild(h2);
+    box.appendChild(p);
+    box.appendChild(acts);
+    return box;
+  }
+
   function normalizeCategoryName(raw) {
     var s = String(raw || "").trim();
     var l = s.toLowerCase();
@@ -3156,6 +3300,9 @@
         }
         if (Array.isArray(cfg.pricing) && cfg.pricing.length > 0) {
           SITE_CONFIG.pricing = cfg.pricing;
+        }
+        if (Array.isArray(cfg.upcomingCategories)) {
+          UPCOMING_CATEGORIES = cfg.upcomingCategories;
         }
         if (Array.isArray(cfg.portfolioCatalog) && cfg.portfolioCatalog.length > 0) {
           var nextSig = catalogSig(cfg.portfolioCatalog);
@@ -3488,6 +3635,8 @@
   function buildPortfolioCard(item) {
     var card = document.createElement("article");
     card.className = "wh-port-card wh-spot-card";
+    card.setAttribute("data-item-id", item.id);
+    card.setAttribute("data-cat", item.category);
 
     // 1. Browser Chrome Bar
     var chrome = document.createElement("div");
@@ -3630,6 +3779,7 @@
     var btnDetail = document.createElement("button");
     btnDetail.type = "button";
     btnDetail.className = "wh-port-btn-sec";
+    btnDetail.setAttribute("data-spec-open", "1");
     btnDetail.innerHTML = ICONS.layers + "<span>Detail &amp; Fitur</span>";
     btnDetail.addEventListener("click", function () {
       openPortfolioSpecModal(item);
@@ -3684,7 +3834,7 @@
 
     if (clearBtn) clearBtn.style.display = q ? "inline-flex" : "none";
 
-    // Build ordered category list with total counts
+    // Build ordered category list with total counts + pending On Progress categories
     var catCounts = {};
     allItems.forEach(function (it) {
       catCounts[it.category] = (catCounts[it.category] || 0) + 1;
@@ -3692,37 +3842,49 @@
     var orderedCats = Object.keys(catCounts).sort(function (a, b) {
       return catCounts[b] - catCounts[a] || a.localeCompare(b);
     });
+    var upcomingList = getPendingUpcomingCategories(catCounts);
+    var activeUpcoming = upcomingList.find(function (u) { return u.name === portState.activeCat; }) || null;
 
-    if (portState.activeCat !== "all" && !catCounts[portState.activeCat]) {
+    if (portState.activeCat !== "all" && !catCounts[portState.activeCat] && !activeUpcoming) {
       portState.activeCat = "all";
     }
 
-    // Render Category Tabs (only when 2+ categories exist)
+    // Render Category Tabs (live categories + On Progress categories)
     tabsHost.innerHTML = "";
-    if (orderedCats.length <= 1) {
+    if (orderedCats.length + upcomingList.length <= 1) {
       tabsHost.style.display = "none";
     } else {
       tabsHost.style.display = "";
-      var tabDefs = [{ key: "all", label: "Semua Jenis", count: allItems.length, icon: "layers" }];
+      var tabDefs = [{ key: "all", label: "Semua Jenis", count: allItems.length, icon: "layers", upcoming: false }];
       orderedCats.forEach(function (catName) {
         var ico = (CATEGORY_META[catName] && CATEGORY_META[catName].icon) || "layers";
-        tabDefs.push({ key: catName, label: catName, count: catCounts[catName], icon: ico });
+        tabDefs.push({ key: catName, label: catName, count: catCounts[catName], icon: ico, upcoming: false });
+      });
+      upcomingList.forEach(function (u) {
+        tabDefs.push({ key: u.name, label: u.name, status: u.status || "On Progress", icon: u.icon || "layers", upcoming: true });
       });
 
       tabDefs.forEach(function (td) {
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "wh-port-tab";
+        b.className = "wh-port-tab" + (td.upcoming ? " wh-port-tab-soon" : "");
         b.setAttribute("data-port-cat", td.key);
         b.setAttribute("aria-pressed", String(portState.activeCat === td.key));
         b.innerHTML = (ICONS[td.icon] || ICONS.layers);
         var lbl = document.createElement("span");
         lbl.textContent = td.label;
-        var cnt = document.createElement("span");
-        cnt.className = "wh-port-tab-count";
-        cnt.textContent = String(td.count);
         b.appendChild(lbl);
-        b.appendChild(cnt);
+        if (td.upcoming) {
+          var st = document.createElement("span");
+          st.className = "wh-port-tab-status";
+          st.textContent = td.status;
+          b.appendChild(st);
+        } else {
+          var cnt = document.createElement("span");
+          cnt.className = "wh-port-tab-count";
+          cnt.textContent = String(td.count);
+          b.appendChild(cnt);
+        }
         b.addEventListener("click", function () {
           portState.activeCat = td.key;
           renderPortfolioHubContent();
@@ -3737,13 +3899,29 @@
       vBtns[vi].setAttribute("aria-pressed", String(vBtns[vi].getAttribute("data-view") === portState.view));
     }
 
-    // Filter items
+    // Dedicated honest On Progress view when an upcoming category tab is selected
+    if (activeUpcoming) {
+      if (summaryHost) {
+        summaryHost.innerHTML = 'Kategori <strong>' + activeUpcoming.name + '</strong> • Status <strong>' + (activeUpcoming.status || "On Progress") + '</strong>';
+      }
+      resultsHost.innerHTML = "";
+      resultsHost.appendChild(buildUpcomingSpotlightEl(activeUpcoming, allItems.length));
+      syncFavoriteUI();
+      handlePortfolioDeepLink();
+      return;
+    }
+
+    // Filter live items
     var filtered = allItems.filter(function (it) {
       if (portState.activeCat !== "all" && it.category !== portState.activeCat) return false;
       if (!q) return true;
       var hay = (it.name + " " + it.category + " " + it.rawCategory + " " + it.badge + " " + it.description + " " + it.features.join(" ")).toLowerCase();
       return hay.indexOf(q) !== -1;
     });
+
+    var matchedUpcoming = q
+      ? upcomingList.filter(function (u) { return (u.name + " " + (u.description || "") + " on progress").toLowerCase().indexOf(q) !== -1; })
+      : (portState.activeCat === "all" ? upcomingList : []);
 
     // Compute visible groups
     var groupMap = {};
@@ -3756,12 +3934,27 @@
     });
 
     if (summaryHost) {
-      summaryHost.innerHTML = visibleCats.length === 1
-        ? ('Menampilkan <strong>' + filtered.length + ' Desain</strong> • Kategori <strong>' + visibleCats[0] + '</strong>')
-        : ('Menampilkan <strong>' + filtered.length + ' Desain</strong> dalam <strong>' + visibleCats.length + ' Kategori</strong>');
+      if (portState.activeCat === "all" && !q && upcomingList.length > 0) {
+        summaryHost.innerHTML = 'Menampilkan <strong>' + filtered.length + ' Desain Siap Pakai</strong> • <strong>' + upcomingList.length + ' Kategori On Progress</strong>';
+      } else if (filtered.length === 0 && matchedUpcoming.length > 0) {
+        summaryHost.innerHTML = 'Menampilkan <strong>' + matchedUpcoming.length + ' Kategori On Progress</strong> yang cocok';
+      } else if (visibleCats.length === 1) {
+        summaryHost.innerHTML = 'Menampilkan <strong>' + filtered.length + ' Desain</strong> • Kategori <strong>' + visibleCats[0] + '</strong>';
+      } else {
+        summaryHost.innerHTML = 'Menampilkan <strong>' + filtered.length + ' Desain</strong> dalam <strong>' + visibleCats.length + ' Kategori</strong>';
+      }
     }
 
     resultsHost.innerHTML = "";
+
+    if (filtered.length === 0 && matchedUpcoming.length > 0) {
+      var upWrap = document.createElement("div");
+      upWrap.className = "wh-port-groups";
+      upWrap.appendChild(buildUpcomingGroupEl(matchedUpcoming));
+      resultsHost.appendChild(upWrap);
+      syncFavoriteUI();
+      return;
+    }
 
     if (filtered.length === 0) {
       var emp = document.createElement("div");
@@ -3821,6 +4014,9 @@
       function appendNextGroup() {
         if (myGen !== portRenderGen) return;
         if (gIdx >= visibleCats.length) {
+          if (matchedUpcoming.length > 0) {
+            groupsWrap.appendChild(buildUpcomingGroupEl(matchedUpcoming));
+          }
           syncFavoriteUI();
           handlePortfolioDeepLink();
           return;
@@ -3902,6 +4098,9 @@
         if (gIdx < visibleCats.length) {
           setTimeout(appendNextGroup, 16);
         } else {
+          if (matchedUpcoming.length > 0) {
+            groupsWrap.appendChild(buildUpcomingGroupEl(matchedUpcoming));
+          }
           syncFavoriteUI();
           handlePortfolioDeepLink();
         }
@@ -3926,8 +4125,13 @@
 
     if (reqCat && portState.activeCat === "all") {
       var normCat = normalizeCategoryName(reqCat);
-      if (portState.items.some(function (x) { return x.category.toLowerCase() === normCat.toLowerCase(); })) {
-        portState.activeCat = normCat;
+      var matchLive = portState.items.some(function (x) { return x.category.toLowerCase() === normCat.toLowerCase(); });
+      var matchUp = UPCOMING_CATEGORIES.find(function (u) { return u.name.toLowerCase() === normCat.toLowerCase(); });
+      if (matchLive || matchUp) {
+        portState.activeCat = matchUp ? matchUp.name : normCat;
+        portState.deepLinkHandled = true;
+        renderPortfolioHubContent();
+        return;
       }
     }
 
