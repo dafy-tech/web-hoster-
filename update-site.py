@@ -288,7 +288,11 @@ def sync_ssr_static_pages(cfg: dict) -> None:
                     hl = html_lib.escape(re.sub(r"^https?://", "", du, flags=re.I) or ("demo.jasapembuatanwebsitesalesmobil.co.id/" + slug_n))
                     iu = html_lib.escape(str(it.get("imageUrl") or ""))
                     ft = "".join(f'<li>{_ICO_CHECK}<span>{html_lib.escape(str(x))}</span></li>' for x in list(it.get("features") or [])[:3])
-                    pu = du if du else "/portofolio/"
+                    pu = (
+                        "/templates/preview/?url=" + urllib.parse.quote(du, safe="")
+                        + "&title=" + urllib.parse.quote(nm, safe="")
+                        + "&category=" + urllib.parse.quote(c, safe="")
+                    ) if du else "/portofolio/"
                     ou = "/harga/?template=" + urllib.parse.quote(nm, safe="") + "#paket-harga"
                     btr = f'<span class="wh-port-badge-tr" aria-hidden="true">{bd}</span>' if bd else ""
                     img = f'<img src="{iu}" alt="{ne}" width="640" height="400" loading="lazy" decoding="async" fetchpriority="low"/>' if iu else ""

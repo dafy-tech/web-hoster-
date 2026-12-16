@@ -831,10 +831,13 @@
       var actions = document.createElement("div");
       actions.className = "wh-fav-actions";
 
-      var demoHref = safeHttpUrl(item.demoUrl) || "/portofolio/";
+      var demoHref = safeHttpUrl(item.demoUrl) || "";
+      var previewUrl = demoHref
+        ? "/templates/preview/?url=" + encodeURIComponent(demoHref) + "&title=" + encodeURIComponent(item.name) + "&category=" + encodeURIComponent(item.category || "Otomotif")
+        : "/portofolio/";
 
       var aPrev = document.createElement("a");
-      aPrev.href = demoHref;
+      aPrev.href = previewUrl;
       aPrev.target = "_blank";
       aPrev.rel = "noopener noreferrer";
       aPrev.className = "wh-btn-mini";
@@ -847,7 +850,7 @@
       btnQr.innerHTML = ICONS.qr + "<span>QR HP</span>";
       btnQr.addEventListener("click", function () {
         closeAllOverlays();
-        openQrModal(item.name, demoHref, demoHref);
+        openQrModal(item.name, demoHref || previewUrl, window.location.origin + previewUrl);
       });
 
       var aOrder = document.createElement("a");
@@ -3405,8 +3408,11 @@
     body.innerHTML = "";
 
     // Interactive Desktop / Tablet / Mobile Device Preview ("Tampilkan Mobile Friendly")
-    var demoHref = safeHttpUrl(item.demoUrl) || "";
-    var mobilePreviewHref = demoHref;
+    var rawDemoHref = safeHttpUrl(item.demoUrl) || "";
+    var demoHref = rawDemoHref
+      ? "/templates/preview/?url=" + encodeURIComponent(rawDemoHref) + "&title=" + encodeURIComponent(item.name) + "&category=" + encodeURIComponent(item.category || "Otomotif")
+      : "";
+    var mobilePreviewHref = demoHref ? demoHref + "&device=mobile" : "";
 
     var devBar = document.createElement("div");
     devBar.className = "wh-dev-bar";
@@ -3595,7 +3601,7 @@
       btnQr.innerHTML = ICONS.qr + "<span>QR HP</span>";
       btnQr.addEventListener("click", function () {
         closeAllOverlays();
-        openQrModal(item.name, demoHref, demoHref);
+        openQrModal(item.name, rawDemoHref || demoHref, window.location.origin + demoHref);
       });
       acts.appendChild(btnQr);
     }
@@ -3787,8 +3793,11 @@
     row1.appendChild(btnDetail);
 
     if (item.demoUrl) {
+      var prevHref = "/templates/preview/?url=" + encodeURIComponent(item.demoUrl) +
+        "&title=" + encodeURIComponent(item.name) +
+        "&category=" + encodeURIComponent(item.category || "Otomotif");
       var aDemo = document.createElement("a");
-      aDemo.href = item.demoUrl;
+      aDemo.href = prevHref;
       aDemo.target = "_blank";
       aDemo.rel = "noopener noreferrer";
       aDemo.className = "wh-port-btn-sec";
