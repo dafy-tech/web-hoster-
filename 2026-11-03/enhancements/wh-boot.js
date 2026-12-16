@@ -9,7 +9,7 @@
   var THEME_KEY = "wh_theme";
   var FAV_KEY = "wh_favorite_templates";
   var WA_PHONE = "6281391123841";
-  var FULL_SRC = "/enhancements/wh-features.min.js?v=28";
+  var FULL_SRC = "/enhancements/wh-features.min.js?v=29";
   try {
     if (localStorage.getItem("wh_catalog_ver") !== "v24-26real") {
       localStorage.removeItem("wh_templates_catalog");

@@ -705,6 +705,8 @@
     [favDrawerOverlay, qrModalOverlay, cmpModalOverlay, portSpecOverlay, wizModalOverlay, cmdModalOverlay, mobDrawerEl, legalOverlayEl].forEach(function (ov) {
       if (ov) ov.classList.remove("wh-open");
     });
+    var specIframe = document.getElementById("wh-spec-iframe");
+    if (specIframe) specIframe.src = "about:blank";
     document.body.style.overflow = "";
   }
 
@@ -3381,8 +3383,7 @@
       portSpecOverlay.setAttribute("aria-label", "Detail & Spesifikasi Portofolio");
 
       var modal = document.createElement("div");
-      modal.className = "wh-modal";
-      modal.style.maxWidth = "720px";
+      modal.className = "wh-modal wh-spec-modal-wide";
       modal.innerHTML =
         '<div class="wh-modal-head">' +
           '<div><h2 class="wh-modal-title" id="wh-spec-title">Detail Desain</h2><p class="wh-modal-sub" id="wh-spec-sub">Spesifikasi & fitur lengkap desain siap pakai</p></div>' +
@@ -3407,12 +3408,12 @@
     if (subEl) subEl.textContent = "Kategori " + item.category + " • " + item.cms;
     body.innerHTML = "";
 
-    // Interactive Desktop / Tablet / Mobile Device Preview ("Tampilkan Mobile Friendly")
+    // Interactive Live Desktop (1280px) / Tablet (768px) / Mobile (390px) Website Preview
     var rawDemoHref = safeHttpUrl(item.demoUrl) || "";
     var demoHref = rawDemoHref
       ? "/templates/preview/?url=" + encodeURIComponent(rawDemoHref) + "&title=" + encodeURIComponent(item.name) + "&category=" + encodeURIComponent(item.category || "Otomotif")
       : "";
-    var mobilePreviewHref = demoHref ? demoHref + "&device=mobile" : "";
+    var activeDev = "desktop";
 
     var devBar = document.createElement("div");
     devBar.className = "wh-dev-bar";
@@ -3426,6 +3427,98 @@
     devStage.className = "wh-dev-stage";
     devStage.setAttribute("data-device", "desktop");
 
+    var devRight = document.createElement("div");
+    devRight.className = "wh-dev-right";
+
+    var mfBadge = document.createElement("span");
+    mfBadge.className = "wh-dev-badge";
+    mfBadge.innerHTML = '<i class="wh-dev-live-dot" aria-hidden="true"></i><span>Live Interaktif</span>';
+    devRight.appendChild(mfBadge);
+
+    var fullLink = null;
+    if (demoHref) {
+      fullLink = document.createElement("a");
+      fullLink.href = demoHref;
+      fullLink.target = "_blank";
+      fullLink.rel = "noopener noreferrer";
+      fullLink.className = "wh-dev-full-btn";
+      fullLink.innerHTML = "<span>Layar Penuh</span>" + ICONS.external;
+      devRight.appendChild(fullLink);
+    }
+
+    var devFrame = document.createElement("div");
+    devFrame.className = "wh-dev-frame";
+
+    // Browser / Device Chrome Bar (Desktop traffic lights + Mobile status bar + Clean truncated URL bar)
+    var devChrome = document.createElement("div");
+    devChrome.className = "wh-dev-chrome";
+    devChrome.innerHTML = '<span>9:41</span><span class="wh-phone-notch" aria-hidden="true"></span><span>5G • 100%</span>';
+    devFrame.appendChild(devChrome);
+
+    var devUrl = document.createElement("div");
+    devUrl.className = "wh-dev-urlbar";
+    var cleanHost = (rawDemoHref || "demo.jasapembuatanwebsitesalesmobil.co.id").replace(/^https?:\/\//i, "");
+    devUrl.innerHTML =
+      '<span class="wh-dev-dots" aria-hidden="true"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></span>' +
+      '<span class="wh-dev-url-pill">' + ICONS.lock + '<span></span></span>' +
+      '<span class="wh-dev-vp-chip" id="wh-dev-vp-chip">1280px</span>';
+    devUrl.querySelector(".wh-dev-url-pill span").textContent = cleanHost;
+    devFrame.appendChild(devUrl);
+
+    var hero = document.createElement("div");
+    hero.className = "wh-dev-screen";
+
+    var iframeEl = null;
+    var loaderEl = null;
+    if (rawDemoHref) {
+      loaderEl = document.createElement("div");
+      loaderEl.className = "wh-dev-loader";
+      loaderEl.innerHTML = '<span class="wh-dev-spin" aria-hidden="true"></span><span>Memuat tampilan live ' + item.name + '...</span>';
+      hero.appendChild(loaderEl);
+
+      iframeEl = document.createElement("iframe");
+      iframeEl.id = "wh-spec-iframe";
+      iframeEl.className = "wh-dev-iframe";
+      iframeEl.title = "Pratinjau live " + item.name;
+      iframeEl.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+      iframeEl.src = rawDemoHref;
+      var loadGuard = setTimeout(function () {
+        if (loaderEl) loaderEl.classList.add("wh-loaded");
+      }, 4800);
+      iframeEl.addEventListener("load", function () {
+        clearTimeout(loadGuard);
+        if (loaderEl) loaderEl.classList.add("wh-loaded");
+      });
+      hero.appendChild(iframeEl);
+    } else if (item.imageUrl) {
+      var img = document.createElement("img");
+      img.src = item.imageUrl;
+      img.alt = "Pratinjau " + item.name;
+      img.loading = "eager";
+      hero.appendChild(img);
+    }
+    devFrame.appendChild(hero);
+
+    var homeBar = document.createElement("div");
+    homeBar.className = "wh-dev-homebar";
+    homeBar.setAttribute("aria-hidden", "true");
+    homeBar.innerHTML = "<span></span>";
+    devFrame.appendChild(homeBar);
+
+    var VP_WIDTHS = { desktop: 1280, tablet: 768, mobile: 390 };
+    function syncIframeScale() {
+      if (!iframeEl || !hero) return;
+      var targetW = VP_WIDTHS[activeDev] || 1280;
+      var boxW = hero.clientWidth || 320;
+      var boxH = hero.clientHeight || 420;
+      var scale = Math.min(1, boxW / targetW);
+      iframeEl.style.width = targetW + "px";
+      iframeEl.style.height = Math.ceil(boxH / scale) + "px";
+      iframeEl.style.transform = "scale(" + scale.toFixed(4) + ")";
+      var chip = document.getElementById("wh-dev-vp-chip");
+      if (chip) chip.textContent = targetW + "px";
+    }
+
     [
       { id: "desktop", label: "Desktop", ico: ICONS.monitor },
       { id: "tablet", label: "Tablet", ico: ICONS.tablet },
@@ -3438,92 +3531,37 @@
       b.setAttribute("aria-pressed", String(d.id === "desktop"));
       b.innerHTML = d.ico + "<span>" + d.label + "</span>";
       b.addEventListener("click", function () {
+        activeDev = d.id;
         devStage.setAttribute("data-device", d.id);
         var all = devTabs.querySelectorAll(".wh-dev-btn");
         for (var k = 0; k < all.length; k++) {
           all[k].setAttribute("aria-pressed", String(all[k].getAttribute("data-dev-mode") === d.id));
         }
+        if (fullLink && demoHref) {
+          fullLink.href = d.id === "desktop" ? demoHref : (demoHref + "&device=" + d.id);
+        }
+        requestAnimationFrame(syncIframeScale);
+        setTimeout(syncIframeScale, 320);
       });
       devTabs.appendChild(b);
     });
 
-    var mfBadge = document.createElement("span");
-    mfBadge.className = "wh-dev-badge";
-    mfBadge.innerHTML = ICONS.smartphone + "<span>100% Mobile Friendly</span>";
-
     devBar.appendChild(devTabs);
-    devBar.appendChild(mfBadge);
+    devBar.appendChild(devRight);
     body.appendChild(devBar);
-
-    var devFrame = document.createElement("div");
-    devFrame.className = "wh-dev-frame";
-
-    var devChrome = document.createElement("div");
-    devChrome.className = "wh-dev-chrome";
-    devChrome.innerHTML = '<span>9:41</span><span class="wh-phone-notch" aria-hidden="true"></span><span>5G • 100%</span>';
-    devFrame.appendChild(devChrome);
-
-    var devUrl = document.createElement("div");
-    devUrl.className = "wh-dev-urlbar";
-    devUrl.textContent = (item.demoUrl || "demo.jasapembuatanwebsitesalesmobil.co.id").replace(/^https?:\/\//i, "");
-    devFrame.appendChild(devUrl);
-
-    var hero = document.createElement("div");
-    hero.className = "wh-dev-screen";
-    if (item.imageUrl) {
-      var img = document.createElement("img");
-      img.src = item.imageUrl;
-      img.alt = "Pratinjau " + item.name + " di desktop dan mobile";
-      img.loading = "eager";
-      img.addEventListener("error", function () {
-        img.classList.add("wh-img-broken");
-        hero.classList.add("wh-img-fallback");
-      });
-      hero.appendChild(img);
-    } else {
-      hero.classList.add("wh-img-fallback");
-    }
-    var pm = document.createElement("div");
-    pm.className = "wh-phone-mock";
-    pm.setAttribute("aria-hidden", "true");
-    pm.innerHTML =
-      '<div class="wh-pm-nav"><span class="wh-pm-brand"><i></i><span></span></span><span class="wh-pm-pill"></span></div>' +
-      '<div class="wh-pm-hero"><div class="wh-pm-h"></div><div class="wh-pm-p"></div></div>' +
-      '<div class="wh-pm-cards"><div class="wh-pm-card">Mobile First 390px</div><div class="wh-pm-card">PageSpeed 95+ SEO</div></div>' +
-      '<div class="wh-pm-cta-row"><span class="wh-pm-btn">Pesan via WA</span><span class="wh-pm-btn-sec">Lihat Katalog</span></div>';
-    pm.querySelector(".wh-pm-brand span").textContent = item.name;
-    pm.querySelector(".wh-pm-pill").textContent = item.category;
-    pm.querySelector(".wh-pm-h").textContent = item.name;
-    pm.querySelector(".wh-pm-p").textContent = item.description;
-    hero.appendChild(pm);
-    devFrame.appendChild(hero);
-
-    var phoneStrip = document.createElement("div");
-    phoneStrip.className = "wh-phone-ui-strip";
-    var stripMeta = document.createElement("div");
-    stripMeta.className = "wh-phone-ui-meta";
-    var stripTitle = document.createElement("div");
-    stripTitle.className = "wh-phone-ui-title";
-    stripTitle.textContent = item.name;
-    var stripTag = document.createElement("span");
-    stripTag.className = "wh-phone-ui-tag";
-    stripTag.textContent = "Layout HP 390px • Siap WA";
-    stripMeta.appendChild(stripTag);
-    if (mobilePreviewHref) {
-      var stripCta = document.createElement("a");
-      stripCta.href = mobilePreviewHref;
-      stripCta.target = "_blank";
-      stripCta.rel = "noopener noreferrer";
-      stripCta.className = "wh-phone-ui-cta";
-      stripCta.textContent = "Live Demo HP →";
-      stripMeta.appendChild(stripCta);
-    }
-    phoneStrip.appendChild(stripTitle);
-    phoneStrip.appendChild(stripMeta);
-    devFrame.appendChild(phoneStrip);
 
     devStage.appendChild(devFrame);
     body.appendChild(devStage);
+
+    window.__WH_SPEC_RESIZE__ = syncIframeScale;
+    if (!window.__WH_SPEC_RESIZE_BOUND__) {
+      window.__WH_SPEC_RESIZE_BOUND__ = true;
+      window.addEventListener("resize", function () {
+        if (typeof window.__WH_SPEC_RESIZE__ === "function") window.__WH_SPEC_RESIZE__();
+      });
+    }
+    requestAnimationFrame(syncIframeScale);
+    setTimeout(syncIframeScale, 160);
 
     // Chips row
     var chips = document.createElement("div");
